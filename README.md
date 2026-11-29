@@ -1,26 +1,61 @@
-# Muhammad Asim Saqlain — Portfolio
+# Muhammad Asim Saqlain — Full-Stack AI Portfolio
 
-Static two-page portfolio:
+Live Portfolio: **[muhammadasimsaqlain-portfolio.vercel.app](https://muhammadasimsaqlain-portfolio.vercel.app/)**
+
+Static two-page portfolio with cloud-backed Admin CMS:
 - **Full-Stack AI & Data Science Engineering** (`/`)
 - **AI Content & Creative Studio** (`/#studio`)
+- **Admin Panel & CMS** (`/#admin`)
 
-## Features
-- Complete dual-profile showcase (AI Engineering & Creative Studio with videos)
-- **Admin Panel & Editor** (`/#admin`):
-  - Accessible via the **⚙ Admin Login** button in the footer or **Admin** link in the header navigation
-  - Password-protected with client-side PBKDF2/SHA-256 encryption
-  - Live editing of Profile, About, Stats, Skills, Services, Projects, Timeline, Media (Logo, Photo, CV), Studio Services, Studio Works, Studio Ads, Studio Channels, Security & SEO
-  - Instant local persistence via `localStorage`, JSON backup export/import, and automatic download of updated `index.html` for deployment
+---
 
-## Files
-- `index.html` – the whole site (HTML, CSS and JS in one file; content is stored as JSON inside it)
-- `portfolio-data.json` – readable copy of all content (profile, skills, projects, studio showcase, channels, ads)
-- `videos/` – the AI UGC-style ad videos
-- `Muhammad_Asim_Saqlain_CV.pdf` – the CV behind the Download CV buttons
-- `vercel.json` – Vercel settings
+## Live Supabase Database & Backend Architecture
 
-## Deploy on Vercel
-Import the repo, Framework Preset **Other**, empty build command, output directory = project root.
+This portfolio features a real-time cloud backend powered by **Supabase PostgreSQL** and **Vercel Serverless Functions** (`/api/portfolio`).
 
-## Contact form
-Set `formEndpoint` (e.g. a Formspree URL) in the `profile` data. Until then the form reports "not sent".
+### How It Works:
+1. **Instant Page Loads**: The website boots in 0ms using embedded data, then asynchronously queries the Supabase database (`/api/portfolio`) for any live updates.
+2. **Direct Cloud Updates**: When you make changes in the **Admin Panel** (`/#admin`) and click **Save & publish**, your updates are written directly to your Supabase PostgreSQL database.
+3. **Instant Worldwide Display**: Any updates published to Supabase are immediately visible live to all visitors worldwide on mobile, tablet, and desktop without requiring GitHub commits or manual redeployments.
+
+---
+
+## 2-Minute Supabase Database Setup
+
+### Step 1: Create Your Free Supabase Project
+1. Go to [supabase.com](https://supabase.com) and log in or create a free account.
+2. Click **New project** (e.g. name it `portfolio`).
+
+### Step 2: Run the Database Schema
+1. In your Supabase project dashboard, open the **SQL Editor** from the left navigation.
+2. Open the file `supabase_schema.sql` from this repository, copy its contents, paste them into the SQL Editor, and click **Run**.
+3. This creates the `portfolio_data` table, enables Row Level Security (RLS), and seeds it with your complete portfolio data (all 4 featured projects including Monaco Restaurant).
+
+### Step 3: Connect to Your Portfolio
+You can connect in either of two ways:
+
+#### Option A: In Vercel Environment Variables (Recommended)
+1. Go to your **Supabase Dashboard → Project Settings → API**.
+2. Copy your **Project URL** and **anon public API key**.
+3. In your **Vercel Dashboard → Your Portfolio Project → Settings → Environment Variables**, add:
+   - `SUPABASE_URL` = `https://your-project.supabase.co`
+   - `SUPABASE_ANON_KEY` = `your-anon-key`
+4. Redeploy or trigger a new build on Vercel.
+
+#### Option B: In the Portfolio Admin Panel
+1. Open your portfolio at `/#admin` and sign in.
+2. In the sidebar, click **Database (Supabase)**.
+3. Enter your **Supabase Project URL** and **Anon Public API Key**.
+4. Click **Push All Data to Supabase Now** and **Test Connection**.
+
+---
+
+## File Structure
+- `index.html` – The single-page responsive application with client-side Supabase SDK & live sync
+- `api/portfolio.js` – Vercel Serverless Function handling GET & POST with authentication and CORS
+- `supabase_schema.sql` – PostgreSQL schema migration & seed script
+- `portfolio-data.json` – Local JSON backup copy of all portfolio content
+- `package.json` – Node.js dependencies (`@supabase/supabase-js`)
+- `videos/` – AI UGC-style ad videos
+- `Muhammad_Asim_Saqlain_CV.pdf` – Resume download
+- `vercel.json` – Vercel deployment configuration
