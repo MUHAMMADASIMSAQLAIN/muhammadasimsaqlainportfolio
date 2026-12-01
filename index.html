@@ -137,7 +137,7 @@ function boot(){
   const endpoint=ok(S.profile.formEndpoint)?S.profile.formEndpoint:`https://formsubmit.co/ajax/${encodeURIComponent(toEmail)}`;
   const n8nUrl=ok(S.profile.n8nWebhook)?S.profile.n8nWebhook:'';
   const b=$('#send');b.disabled=true;b.textContent='Sending…';
-  const payload={name:$('#n').value.trim(),email:$('#e').value.trim(),subject:$('#s').value.trim(),message:$('#m').value.trim(),recipient:toEmail,n8nWebhook:n8nUrl};
+  const payload={name:$('#n').value.trim(),email:$('#e').value.trim(),subject:$('#s').value.trim(),message:$('#m').value.trim(),recipient:toEmail,formEndpoint:endpoint,n8nWebhook:n8nUrl};
   let handled=false;
   try{
    const apiResp=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
@@ -148,7 +148,7 @@ function boot(){
     f.reset();handled=true;
    }else if(apiRes&&apiRes.needsActivation){
     st.style.color='#f3d58a';
-    st.textContent='Activation email sent to '+toEmail+'. Check that inbox once and click "Activate Form" to receive all future messages.';
+    st.textContent='One-time step: Open '+toEmail+' (check Inbox/Spam) and click "Activate Form" in the FormSubmit email. After that, messages will deliver directly.';
     handled=true;
    }else if(apiRes&&apiRes.storedInDb){
     st.style.color='#8fd19e';
@@ -210,7 +210,7 @@ ${contactSec('s-contact',`Have an idea? <span class="gold">Let's create it</span
 
 /* ---------- admin ---------- */
 const T=[
-['profile','Profile & Hero','o','profile',[['name','Full name'],['short','Short name (navigation)'],['title','Professional title'],['badge','Hero badge'],['headline','Hero headline (HTML allowed)','area'],['heroText','Hero introduction','area'],['location','Location'],['email','Public email'],['github','GitHub URL'],['linkedin','LinkedIn URL'],['upwork','Upwork URL'],['formEndpoint','Contact form endpoint URL (FormSubmit / Formspree)'],['n8nWebhook','n8n Webhook URL (overrides fallback when set)']]],
+['profile','Profile & Hero','o','profile',[['name','Full name'],['short','Short name (navigation)'],['title','Professional title'],['badge','Hero badge'],['headline','Hero headline (HTML allowed)','area'],['heroText','Hero introduction','area'],['location','Location'],['email','Public email'],['github','GitHub URL'],['linkedin','LinkedIn URL'],['upwork','Upwork URL'],['formEndpoint','Contact form endpoint URL (FormSubmit / Formspree)']]],
 ['about','About','o','about',[['heading','Heading (HTML allowed)'],['text1','Paragraph 1','area'],['text2','Paragraph 2','area'],['values','Value cards (one per line)','lines']]],
 ['stats','Hero stats','l','stats',[['value','Value'],['label','Label']],'Stat'],
 ['skills','Skills','l','skills',[['title','Category'],['text','Technologies','area']],'Skill card'],
@@ -226,7 +226,6 @@ const T=[
 ['studioChannels','Studio channels','l','studioChannels',[['title','Channel name'],['text','Description','area'],['link','Channel URL'],['img','Channel logo','img']],'Channel'],
 ['security','Security / password','x','security',[]],
 ['database','Database (Supabase)','db','database',[]],
-['n8n','n8n Automation','n8n','profile',[]],
 ['seo','SEO','o','seo',[['title','Page title'],['desc','Meta description','area']]]
 ];
 function F(path,f,v){const k=f[0],l=f[1],t=f[2]||'text',p=path+'.'+k;let c;

@@ -146,7 +146,10 @@ module.exports = async (req, res) => {
 
     // 4. Server-side FormSubmit relay if n8n and Resend did not already deliver
     if (!deliveredViaN8n && !emailedViaResend) {
-      const fsEndpoint = `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`;
+      const clientEndpoint = String((body && body.formEndpoint) || '').trim();
+      const fsEndpoint = /^https:\/\/formsubmit\.co\/ajax\//.test(clientEndpoint)
+        ? clientEndpoint
+        : `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`;
       try {
         const fsRes = await fetchWithTimeout(fsEndpoint, {
           method: 'POST',
