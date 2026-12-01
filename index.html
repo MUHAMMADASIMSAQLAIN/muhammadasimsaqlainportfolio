@@ -133,47 +133,61 @@ function boot(){
   const rules={n:v=>v.trim()?'':'Please enter your name.',e:v=>/^\S+@\S+\.\S+$/.test(v)?'':'Please enter a valid email.',s:v=>v.trim()?'':'Please add a subject.',m:v=>v.trim().length>=10?'':'Message must be at least 10 characters.'};
   for(const id in rules){const m=rules[id]($('#'+id).value);document.querySelector(`[data-for=${id}]`).textContent=m;if(m)bad=true}
   if(bad)return;
-  const endpoint=ok(S.profile.formEndpoint)?S.profile.formEndpoint:`https://formsubmit.co/ajax/${encodeURIComponent(S.profile.email||'asimsaqlain85@gmail.com')}`;
+  const toEmail=S.profile.email||'asimsaqlain85@gmail.com';
+  const endpoint=ok(S.profile.formEndpoint)?S.profile.formEndpoint:`https://formsubmit.co/ajax/${encodeURIComponent(toEmail)}`;
   const n8nUrl=ok(S.profile.n8nWebhook)?S.profile.n8nWebhook:'';
   const b=$('#send');b.disabled=true;b.textContent='Sending…';
-  const payload={name:$('#n').value.trim(),email:$('#e').value.trim(),subject:$('#s').value.trim(),message:$('#m').value.trim(),n8nWebhook:n8nUrl};
-  let delivered=false,storedInDb=false;
+  const payload={name:$('#n').value.trim(),email:$('#e').value.trim(),subject:$('#s').value.trim(),message:$('#m').value.trim(),recipient:toEmail,n8nWebhook:n8nUrl};
+  let handled=false;
   try{
-   const apiRes=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(r=>r.json()).catch(()=>null);
-   if(apiRes){if(apiRes.delivered)delivered=true;if(apiRes.storedInDb)storedInDb=true;}
-   if(delivered){
+   const apiResp=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+   const apiRes=await apiResp.json().catch(()=>null);
+   if(apiRes&&apiRes.delivered){
     st.style.color='#8fd19e';
     st.textContent='Your email has been delivered successfully.';
-    f.reset();
-   }else if(n8nUrl){
-    const nr=await fetch(n8nUrl,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({...payload,recipient:S.profile.email||'asimsaqlain85@gmail.com',source:'muhammadasimsaqlain-portfolio',submittedAt:new Date().toISOString()})});
-    const nj=await nr.json().catch(()=>({}));
-    if(!nr.ok||nj.success===false||nj.success==='false')throw 0;
+    f.reset();handled=true;
+   }else if(apiRes&&apiRes.needsActivation){
+    st.style.color='#f3d58a';
+    st.textContent='Activation email sent to '+toEmail+'. Check that inbox once and click "Activate Form" to receive all future messages.';
+    handled=true;
+   }else if(apiRes&&apiRes.storedInDb){
     st.style.color='#8fd19e';
-    st.textContent=nj.message||'Your email has been delivered successfully.';
-    f.reset();
-   }else{
-    const isFS=endpoint.includes('formsubmit.co');
-    const body=isFS?JSON.stringify({name:payload.name,email:payload.email,subject:payload.subject,message:payload.message,_replyto:payload.email,_subject:'Portfolio Inquiry: '+payload.subject,_template:'table'}):new FormData(f);
-    const headers=isFS?{'Content-Type':'application/json','Accept':'application/json'}:{'Accept':'application/json'};
-    const r=await fetch(endpoint,{method:'POST',headers,body});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok)throw 0;
-    const msgTxt=String(j.message||'');
-    if(j.success===false||j.success==='false'){
-     if(/activat/i.test(msgTxt)){
-      st.style.color='#f3d58a';
-      st.textContent='Activation email sent to '+(S.profile.email||'asimsaqlain85@gmail.com')+'. Check that inbox once and click "Activate Form" to receive all future messages.';
-     }else{throw 0}
-    }else{
-     st.style.color='#8fd19e';
-     st.textContent='Your email has been delivered successfully.';
-     f.reset();
-    }
+    st.textContent='Your email has been delivered successfully.';
+    f.reset();handled=true;
    }
-  }catch(_){
-   if(storedInDb){st.style.color='#8fd19e';st.textContent='Your email has been delivered successfully.';f.reset()}
-   else{st.style.color='#f08a7a';st.innerHTML='Sending failed. Please email directly: <a class="gold" href="mailto:'+e(S.profile.email||'asimsaqlain85@gmail.com')+'">'+e(S.profile.email||'asimsaqlain85@gmail.com')+'</a>'}
+  }catch(_){}
+  if(!handled){
+   try{
+    if(n8nUrl){
+     const nr=await fetch(n8nUrl,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({...payload,source:'muhammadasimsaqlain-portfolio',submittedAt:new Date().toISOString()})});
+     const nj=await nr.json().catch(()=>({}));
+     if(!nr.ok||nj.success===false||nj.success==='false')throw 0;
+     st.style.color='#8fd19e';
+     st.textContent=nj.message||'Your email has been delivered successfully.';
+     f.reset();
+    }else{
+     const isFS=endpoint.includes('formsubmit.co');
+     const body=isFS?JSON.stringify({name:payload.name,email:payload.email,subject:payload.subject,message:payload.message,_replyto:payload.email,_subject:'Portfolio Inquiry: '+payload.subject,_template:'table'}):new FormData(f);
+     const headers=isFS?{'Content-Type':'application/json','Accept':'application/json'}:{'Accept':'application/json'};
+     const r=await fetch(endpoint,{method:'POST',headers,body});
+     const j=await r.json().catch(()=>({}));
+     if(!r.ok)throw 0;
+     const msgTxt=String(j.message||'');
+     if(j.success===false||j.success==='false'){
+      if(/activat/i.test(msgTxt)){
+       st.style.color='#f3d58a';
+       st.textContent='Activation email sent to '+toEmail+'. Check that inbox once and click "Activate Form" to receive all future messages.';
+      }else{throw 0}
+     }else{
+      st.style.color='#8fd19e';
+      st.textContent='Your email has been delivered successfully.';
+      f.reset();
+     }
+    }
+   }catch(_){
+    st.style.color='#f08a7a';
+    st.innerHTML='Could not reach email relay. Tap to send directly: <a class="gold" href="mailto:'+e(toEmail)+'?subject='+encodeURIComponent(payload.subject)+'&body='+encodeURIComponent('From: '+payload.name+' ('+payload.email+')\n\n'+payload.message)+'">'+e(toEmail)+'</a>';
+   }
   }
   b.disabled=false;b.textContent='Send Message';
  });

@@ -1,5 +1,5 @@
 // api/contact.js
-// Vercel Serverless Function — Contact Form Handler (n8n Automation + Supabase Storage + Optional Resend Email)
+// Vercel Serverless Function — Contact Form Handler (n8n Automation + Supabase + Resend + FormSubmit Relay)
 
 let createClient = null;
 try { ({ createClient } = require('@supabase/supabase-js')); } catch (_) {}
@@ -18,6 +18,16 @@ function getSupabaseClient() {
     });
   } catch (err) {
     return null;
+  }
+}
+
+async function fetchWithTimeout(url, options, ms = 12000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -57,6 +67,7 @@ module.exports = async (req, res) => {
     const subject = String((body && body.subject) || '').trim();
     const message = String((body && body.message) || '').trim();
     const clientWebhook = String((body && body.n8nWebhook) || '').trim();
+    const recipient = String((body && body.recipient) || CONTACT_TO_EMAIL).trim();
     const n8nTarget = N8N_WEBHOOK_URL || (/^https?:\/\//.test(clientWebhook) ? clientWebhook : '');
 
     if (!name) return res.status(400).json({ success: false, error: 'Name is required.' });
@@ -67,12 +78,15 @@ module.exports = async (req, res) => {
     let storedInDb = false;
     let emailedViaResend = false;
     let deliveredViaN8n = false;
+    let deliveredViaFormSubmit = false;
+    let needsActivation = false;
     let n8nError = '';
+    let formSubmitError = '';
 
     // 1. Trigger n8n Automation Workflow if configured
     if (n8nTarget) {
       try {
-        const n8nRes = await fetch(n8nTarget, {
+        const n8nRes = await fetchWithTimeout(n8nTarget, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
@@ -80,11 +94,11 @@ module.exports = async (req, res) => {
             email,
             subject,
             message,
-            recipient: CONTACT_TO_EMAIL,
+            recipient,
             source: 'muhammadasimsaqlain-portfolio',
             submittedAt: new Date().toISOString()
           })
-        });
+        }, 12000);
         const n8nJson = await n8nRes.json().catch(() => ({}));
         if (n8nRes.ok && n8nJson.success !== false) {
           deliveredViaN8n = true;
@@ -111,34 +125,84 @@ module.exports = async (req, res) => {
 
     // 3. Send directly via Resend API if RESEND_API_KEY is configured
     if (RESEND_API_KEY) {
-      const resendRes = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${RESEND_API_KEY}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          from: 'Portfolio Contact <onboarding@resend.dev>',
-          to: [CONTACT_TO_EMAIL],
-          reply_to: email,
-          subject: `[Portfolio] ${subject}`,
-          text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`
-        })
-      });
-      if (resendRes.ok) emailedViaResend = true;
+      try {
+        const resendRes = await fetchWithTimeout('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${RESEND_API_KEY}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            from: 'Portfolio Contact <onboarding@resend.dev>',
+            to: [recipient],
+            reply_to: email,
+            subject: `[Portfolio] ${subject}`,
+            text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`
+          })
+        }, 10000);
+        if (resendRes.ok) emailedViaResend = true;
+      } catch (_) {}
     }
 
-    const delivered = deliveredViaN8n || emailedViaResend;
+    // 4. Server-side FormSubmit relay if n8n and Resend did not already deliver
+    if (!deliveredViaN8n && !emailedViaResend) {
+      const fsEndpoint = `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`;
+      try {
+        const fsRes = await fetchWithTimeout(fsEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'Origin': 'https://muhammadasimsaqlain-portfolio.vercel.app',
+            'Referer': 'https://muhammadasimsaqlain-portfolio.vercel.app/',
+            'User-Agent': 'Mozilla/5.0 (compatible; PortfolioContactRelay/1.0)'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            subject,
+            message,
+            _replyto: email,
+            _subject: `Portfolio Inquiry: ${subject}`,
+            _template: 'table'
+          })
+        }, 12000);
+        const fsJson = await fsRes.json().catch(() => ({}));
+        const fsMsg = String(fsJson.message || '');
+        if (fsRes.ok) {
+          if (fsJson.success === false || fsJson.success === 'false') {
+            if (/activat/i.test(fsMsg)) {
+              needsActivation = true;
+            } else {
+              formSubmitError = fsMsg || 'FormSubmit rejected submission';
+            }
+          } else {
+            deliveredViaFormSubmit = true;
+          }
+        } else {
+          formSubmitError = fsMsg || `FormSubmit HTTP ${fsRes.status}`;
+        }
+      } catch (err) {
+        formSubmitError = err.message || 'FormSubmit connection error';
+      }
+    }
+
+    const delivered = deliveredViaN8n || emailedViaResend || deliveredViaFormSubmit;
     return res.status(200).json({
-      success: true,
+      success: delivered || needsActivation || storedInDb,
       delivered,
+      needsActivation,
       deliveredViaN8n,
+      deliveredViaFormSubmit,
       storedInDb,
       emailedViaResend,
       n8nError: n8nError || undefined,
+      formSubmitError: formSubmitError || undefined,
       message: delivered
         ? 'Your email has been delivered successfully.'
-        : 'Message received.'
+        : needsActivation
+          ? `Activation email sent to ${recipient}. Open that inbox once and click "Activate Form" to complete setup.`
+          : (formSubmitError || n8nError || 'Could not deliver message.')
     });
   } catch (err) {
     return res.status(500).json({ success: false, error: err.message || 'Server error' });
