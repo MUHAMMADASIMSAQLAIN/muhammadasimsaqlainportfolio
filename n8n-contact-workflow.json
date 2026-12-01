@@ -1,0 +1,224 @@
+{
+  "name": "Asim Portfolio — Contact Form Email Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Portfolio Contact Automation (Asim Saqlain)\n\n### Quick Setup (2 Steps):\n1. Open **Send Email to Asim** (and optional **Send Auto-Reply**) and connect your **Gmail OAuth2** credential (`asimsaqlain85@gmail.com`).\n2. Click **Publish / Activate** in the top-right, copy the **Production Webhook URL**, and paste it into:\n   - Your Portfolio **Admin Panel -> n8n Automation** tab (and click Save & publish), **OR**\n   - Vercel **Environment Variables** as `N8N_WEBHOOK_URL`.",
+        "height": 230,
+        "width": 520,
+        "color": 3
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, 120]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "portfolio-contact",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Portfolio Contact Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [180, 420],
+      "webhookId": "portfolio-contact-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.item.json.body && typeof $input.item.json.body === 'object'\n  ? $input.item.json.body\n  : $input.item.json;\n\nconst esc = (v) => String(v || '')\n  .replace(/&/g, '&amp;')\n  .replace(/</g, '&lt;')\n  .replace(/>/g, '&gt;')\n  .replace(/\"/g, '&quot;');\n\nconst name = String(raw.name || '').trim();\nconst email = String(raw.email || '').trim();\nconst subject = String(raw.subject || '').trim();\nconst message = String(raw.message || '').trim();\nconst recipient = String(raw.recipient || 'asimsaqlain85@gmail.com').trim();\nconst submittedAt = raw.submittedAt || new Date().toISOString();\n\nconst emailOk = /^\\S+@\\S+\\.\\S+$/.test(email);\nconst isValid = Boolean(name && emailOk && subject && message.length >= 10);\n\nconst htmlBody = `\n<div style=\"font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0b09;color:#f5f1e4;padding:24px;border-radius:12px;border:1px solid #2e2b1c;max-width:640px\">\n  <div style=\"color:#e5a823;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700\">New Portfolio Inquiry</div>\n  <h2 style=\"margin:8px 0 16px;color:#ffffff\">${esc(subject)}</h2>\n  <table style=\"width:100%;border-collapse:collapse;margin-bottom:16px\">\n    <tr><td style=\"padding:6px 0;color:#9a9887;width:90px\"><strong>From:</strong></td><td style=\"padding:6px 0;color:#f5f1e4\">${esc(name)}</td></tr>\n    <tr><td style=\"padding:6px 0;color:#9a9887\"><strong>Email:</strong></td><td style=\"padding:6px 0\"><a href=\"mailto:${esc(email)}\" style=\"color:#f3d58a\">${esc(email)}</a></td></tr>\n    <tr><td style=\"padding:6px 0;color:#9a9887\"><strong>Sent:</strong></td><td style=\"padding:6px 0;color:#9a9887\">${esc(submittedAt)}</td></tr>\n  </table>\n  <div style=\"background:#14140f;border:1px solid #2e2b1c;border-radius:10px;padding:16px;white-space:pre-wrap;line-height:1.6;color:#f5f1e4\">${esc(message)}</div>\n</div>`;\n\nreturn {\n  json: {\n    isValid,\n    safeName: name,\n    safeEmail: email,\n    safeSubject: subject,\n    safeMessage: message,\n    recipient,\n    submittedAt,\n    htmlBody\n  }\n};"
+      },
+      "id": "a1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Validate & Format Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [420, 420]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-valid-1",
+              "leftValue": "={{ $json.isValid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "a1b2c3d4-0004-4000-8000-000000000004",
+      "name": "Is Valid Input?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [660, 420]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.recipient || 'asimsaqlain85@gmail.com' }}",
+        "subject": "={{ '[Portfolio] ' + $json.safeSubject }}",
+        "message": "={{ $json.htmlBody }}",
+        "options": {
+          "replyTo": "={{ $json.safeEmail }}",
+          "senderName": "={{ $json.safeName + ' (Portfolio Contact)' }}"
+        }
+      },
+      "id": "a1b2c3d4-0005-4000-8000-000000000005",
+      "name": "Send Email to Asim",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [920, 340],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Validate & Format Payload').item.json.safeEmail }}",
+        "subject": "={{ 'Thanks for reaching out, ' + $('Validate & Format Payload').item.json.safeName }}",
+        "message": "={{ '<p>Hi ' + $('Validate & Format Payload').item.json.safeName + ',</p><p>Thank you for contacting Muhammad Asim Saqlain. Your message regarding <strong>' + $('Validate & Format Payload').item.json.safeSubject + '</strong> has been delivered and I will reply shortly.</p><p>Best regards,<br>Muhammad Asim Saqlain</p>' }}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0006-4000-8000-000000000006",
+      "name": "Send Auto-Reply to Visitor (Optional)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1160, 260],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"success\": true,\n  \"delivered\": true,\n  \"via\": \"n8n\",\n  \"message\": \"Your email has been delivered successfully.\"\n}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "a1b2c3d4-0007-4000-8000-000000000007",
+      "name": "Respond Email Delivered",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1400, 260]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"success\": false,\n  \"delivered\": false,\n  \"message\": \"Email delivery failed in n8n. Please check Gmail credentials.\"\n}",
+        "options": {
+          "responseCode": 500
+        }
+      },
+      "id": "a1b2c3d4-0008-4000-8000-000000000008",
+      "name": "Respond Delivery Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1160, 440]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"success\": false,\n  \"delivered\": false,\n  \"message\": \"Please fill in a valid name, email, subject, and message (at least 10 characters).\"\n}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "a1b2c3d4-0009-4000-8000-000000000009",
+      "name": "Respond Invalid Input",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [920, 560]
+    }
+  ],
+  "connections": {
+    "Portfolio Contact Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate & Format Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Format Payload": {
+      "main": [
+        [
+          {
+            "node": "Is Valid Input?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Valid Input?": {
+      "main": [
+        [
+          {
+            "node": "Send Email to Asim",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Invalid Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email to Asim": {
+      "main": [
+        [
+          {
+            "node": "Respond Email Delivered",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Auto-Reply to Visitor (Optional)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Delivery Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "Portfolio"
+    },
+    {
+      "name": "Contact Automation"
+    }
+  ]
+}
