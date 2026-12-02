@@ -1,10 +1,12 @@
-const CACHE_NAME = 'asim-portfolio-app-v8';
+const CACHE_NAME = 'asim-portfolio-app-v9';
 const APP_SHELL = [
   '/',
   '/index.html',
   '/install',
   '/install.html',
   '/manifest.webmanifest',
+  '/assets/photo.webp',
+  '/assets/logo.webp',
   '/icons/logo-transparent.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
@@ -37,7 +39,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
 
-  // Network-first for HTML pages and manifest so live updates appear immediately
+  // Stale-While-Revalidate for HTML documents and manifest: instant 0ms open from cache + background refresh
   if (
     req.mode === 'navigate' ||
     url.pathname === '/' ||
@@ -45,32 +47,31 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('.webmanifest')
   ) {
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-          }
-          return res;
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(req).then((cached) => {
+          const networkFetch = fetch(req)
+            .then((res) => {
+              if (res && res.ok) cache.put(req, res.clone());
+              return res;
+            })
+            .catch(() => cached);
+          return cached || networkFetch;
         })
-        .catch(() => caches.match(req).then((r) => r || caches.match('/index.html')))
+      )
     );
     return;
   }
 
-  // Cache-first with background refresh for static assets/icons
+  // Cache-first for /assets/*, /icons/*, and static files
   event.respondWith(
-    caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-          }
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.match(req).then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((res) => {
+          if (res && res.ok) cache.put(req, res.clone());
           return res;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+        });
+      })
+    )
   );
 });
