@@ -381,5 +381,6 @@
   "admin": {
     "salt": "be1a4ac521f9de431ffb4c6f92578792",
     "hash": "c81f24512ccb7541b610ea8822bb66166239855019ab4bf1ae0ca493925fe7e0"
-  }
+  },
+  "buildVersion": "2026-12-02T20:15:00Z"
 }
