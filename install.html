@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Install App — Asim Saqlain Portfolio &amp; Mobile Control</title>
+<title>Install ASIM</title>
 <meta name="description" content="Install the Asim Saqlain Portfolio & Mobile Control App on Android, iPhone, or Windows/Mac Desktop.">
 <meta name="theme-color" content="#e5a823">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Asim App">
+<meta name="apple-mobile-web-app-title" content="ASIM">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="icon" href="/icons/icon-192.png" type="image/png">
@@ -66,9 +66,9 @@ h1{margin:0;font-size:clamp(1.45rem,4vw,2rem);line-height:1.2}
 
   <div class="hero-card">
     <div class="app-head">
-      <img src="icons/icon-192.png" alt="Asim App Icon" class="app-icon">
+      <img src="icons/icon-192.png" alt="ASIM Icon" class="app-icon">
       <div>
-        <h1>Asim Saqlain App</h1>
+        <h1>ASIM</h1>
         <p class="sub">Portfolio Viewer &amp; Mobile Remote Control Center</p>
         <div class="badge" id="devBadge">Ready to install on Mobile &amp; PC</div>
       </div>
@@ -135,8 +135,8 @@ const isAndroid = /Android/i.test(ua);
 const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
 const guides = {
-  android: `<h2>Install on Android</h2><ol class="steps"><li>Open this link in <strong>Google Chrome</strong> (or Samsung Internet / Edge).</li><li>Tap the gold <strong>Install App Now</strong> button above — or tap Chrome's <strong>⋮ menu → Install app</strong> (or <strong>Add to Home screen</strong>).</li><li>The <strong>Asim App</strong> icon is added to your Home Screen &amp; App Drawer. Use the bottom <strong>Control</strong> tab anytime to update your portfolio!</li></ol>`,
-  ios: `<h2>Install on iPhone / iPad</h2><ol class="steps"><li>Open this link in <strong>Safari</strong>.</li><li>Tap the <strong>Share</strong> icon (square with upward arrow) at the bottom of Safari.</li><li>Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li><li>Launch <strong>Asim App</strong> from your Home Screen and tap <strong>Control</strong> to manage your portfolio.</li></ol>`,
+  android: `<h2>Install on Android</h2><ol class="steps"><li>Open this link in <strong>Google Chrome</strong> (or Samsung Internet / Edge).</li><li>Tap the gold <strong>Install App Now</strong> button above — or tap Chrome's <strong>⋮ menu → Install app</strong> (or <strong>Add to Home screen</strong>).</li><li>The <strong>ASIM</strong> icon is added to your Home Screen &amp; App Drawer. Use the bottom <strong>Control</strong> tab anytime to update your portfolio!</li></ol>`,
+  ios: `<h2>Install on iPhone / iPad</h2><ol class="steps"><li>Open this link in <strong>Safari</strong>.</li><li>Tap the <strong>Share</strong> icon (square with upward arrow) at the bottom of Safari.</li><li>Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li><li>Launch <strong>ASIM</strong> from your Home Screen and tap <strong>Control</strong> to manage your portfolio.</li></ol>`,
   desktop: `<h2>Install on Windows / Mac PC</h2><ol class="steps"><li>Open this page in <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong>.</li><li>Click <strong>Install App Now</strong> above, or click the <strong>Install icon (⊕)</strong> on the right side of the browser address bar.</li><li>You can also scan the <strong>QR Code</strong> on the right with your phone camera to install on mobile.</li></ol>`
 };
 
@@ -150,7 +150,7 @@ document.querySelectorAll('.pill').forEach(p => p.addEventListener('click', () =
 if (isStandalone) {
   devBadge.textContent = '✓ Running in Standalone App Mode';
   installBtn.textContent = '✓ App Already Installed';
-  statusEl.textContent = 'You are already running the installed Asim Portfolio App!';
+  statusEl.textContent = 'You are already running ASIM!';
 } else if (isIOS) {
   devBadge.textContent = 'iPhone / iPad Detected (Safari)';
   selectOS('ios');
@@ -174,7 +174,7 @@ window.addEventListener('appinstalled', () => {
   deferredPrompt = null;
   devBadge.textContent = '✓ App Installed Successfully';
   installBtn.textContent = '✓ Installed!';
-  statusEl.textContent = 'Success! Open Asim App from your Home Screen or Desktop.';
+  statusEl.textContent = 'Success! Open ASIM from your Home Screen or Desktop.';
 });
 
 installBtn.addEventListener('click', async () => {
@@ -182,7 +182,7 @@ installBtn.addEventListener('click', async () => {
     deferredPrompt.prompt();
     const { outcome } = await deferredPrompt.userChoice;
     statusEl.textContent = outcome === 'accepted'
-      ? 'Installing Asim App… check your Home Screen or Desktop!'
+      ? 'Installing ASIM… check your Home Screen or Desktop!'
       : 'Install cancelled. You can tap the button again anytime.';
     deferredPrompt = null;
   } else if (isIOS) {
