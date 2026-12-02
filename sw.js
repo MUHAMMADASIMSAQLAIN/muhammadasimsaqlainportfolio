@@ -1,10 +1,11 @@
-const CACHE_NAME = 'asim-portfolio-app-v7';
+const CACHE_NAME = 'asim-portfolio-app-v8';
 const APP_SHELL = [
   '/',
   '/index.html',
   '/install',
   '/install.html',
   '/manifest.webmanifest',
+  '/icons/logo-transparent.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/apple-touch-icon.png'
