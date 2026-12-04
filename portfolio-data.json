@@ -115,7 +115,8 @@
       ],
       "live": "https://dentalclinicsystem-lemon.vercel.app",
       "code": "https://github.com/MUHAMMADASIMSAQLAIN/dentalclinicsystem",
-      "img": "/assets/proj-0.webp"
+      "img": "/assets/proj-0.webp",
+      "featured": true
     },
     {
       "name": "Muntaha Home Kitchen",
@@ -133,7 +134,8 @@
       ],
       "live": "https://muntaha-foods.vercel.app",
       "code": "",
-      "img": "/assets/proj-1.webp"
+      "img": "/assets/proj-1.webp",
+      "featured": true
     },
     {
       "name": "ASIM SAQLAIN Fragrances — Luxury Perfume Brand Website",
@@ -149,7 +151,8 @@
       ],
       "live": "https://asim-saqlain-perfume.vercel.app",
       "code": "",
-      "img": "/assets/proj-2.webp"
+      "img": "/assets/proj-2.webp",
+      "featured": true
     },
     {
       "name": "MONACO RESTAURANT",
@@ -173,7 +176,8 @@
       ],
       "live": "https://monaco-fine-dining.vercel.app/",
       "code": "",
-      "img": "/assets/proj-3.webp"
+      "img": "/assets/proj-3.webp",
+      "featured": true
     },
     {
       "name": "ASIM SAQLAIN — Executive Lifestyle & Gourmet Reserve (Shopify Store)",
@@ -191,7 +195,8 @@
       ],
       "live": "https://asimsaqlain.store/",
       "code": "",
-      "img": "/assets/proj-4.webp"
+      "img": "/assets/proj-4.webp",
+      "featured": true
     }
   ],
   "timeline": [
@@ -400,5 +405,5 @@
     "salt": "be1a4ac521f9de431ffb4c6f92578792",
     "hash": "c81f24512ccb7541b610ea8822bb66166239855019ab4bf1ae0ca493925fe7e0"
   },
-  "buildVersion": "2026-12-04T20:05:00Z"
+  "buildVersion": "2026-12-04T20:45:00Z"
 }
