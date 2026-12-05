@@ -1,16 +1,17 @@
-const CACHE_NAME = 'asim-portfolio-app-v14';
+const CACHE_NAME = 'asim-portfolio-app-v15';
 const APP_SHELL = [
   '/',
   '/index.html',
   '/install',
   '/install.html',
-  '/manifest.webmanifest',
+  '/manifest-v2.webmanifest',
   '/assets/photo.webp',
   '/assets/logo.webp',
   '/icons/logo-transparent.png?v=2',
-  '/icons/icon-192.png?v=2',
-  '/icons/icon-512.png?v=2',
-  '/icons/apple-touch-icon.png?v=2'
+  '/icons/asim-medallion-192.png',
+  '/icons/asim-medallion-512.png',
+  '/icons/asim-medallion-maskable-512.png',
+  '/icons/asim-medallion-apple-180.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -39,12 +40,27 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
 
-  // Stale-While-Revalidate for HTML documents and manifest: instant 0ms open from cache + background refresh
+  // Network-first (no-store) for web manifests so Chrome/WebAPK always sees updated icons immediately
+  if (url.pathname.endsWith('.webmanifest')) {
+    event.respondWith(
+      fetch(req, { cache: 'no-store' })
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.open(CACHE_NAME).then((cache) => cache.match(req)))
+    );
+    return;
+  }
+
+  // Stale-While-Revalidate for HTML documents: instant 0ms open from cache + background refresh
   if (
     req.mode === 'navigate' ||
     url.pathname === '/' ||
-    url.pathname.endsWith('.html') ||
-    url.pathname.endsWith('.webmanifest')
+    url.pathname.endsWith('.html')
   ) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>

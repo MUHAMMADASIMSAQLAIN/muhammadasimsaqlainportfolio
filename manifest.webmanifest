@@ -13,19 +13,19 @@
   "categories": ["business", "productivity", "portfolio"],
   "icons": [
     {
-      "src": "/icons/icon-192.png?v=2",
+      "src": "/icons/asim-medallion-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-512.png?v=2",
+      "src": "/icons/asim-medallion-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-512-maskable.png?v=2",
+      "src": "/icons/asim-medallion-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -37,21 +37,21 @@
       "short_name": "Control",
       "description": "Edit projects, bio, skills & publish live from mobile",
       "url": "/#admin",
-      "icons": [{ "src": "/icons/icon-192.png?v=2", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "/icons/asim-medallion-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Creative Studio",
       "short_name": "Studio",
       "description": "AI Content & Creative Studio showcase",
       "url": "/#studio",
-      "icons": [{ "src": "/icons/icon-192.png?v=2", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "/icons/asim-medallion-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Install & QR Share",
       "short_name": "Install",
       "description": "Install ASIM on mobile or share QR code",
       "url": "/install",
-      "icons": [{ "src": "/icons/icon-192.png?v=2", "sizes": "192x192", "type": "image/png" }]
+      "icons": [{ "src": "/icons/asim-medallion-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

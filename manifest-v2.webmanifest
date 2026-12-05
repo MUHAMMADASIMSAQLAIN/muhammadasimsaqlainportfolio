@@ -1,0 +1,57 @@
+{
+  "id": "/?v=asim2",
+  "name": "ASIM",
+  "short_name": "ASIM",
+  "description": "Portfolio & Mobile Control Center for Muhammad Asim Saqlain — Full-Stack Agentic AI & Automation Engineer.",
+  "start_url": "/#home",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0b0b09",
+  "theme_color": "#e5a823",
+  "categories": ["business", "productivity", "portfolio"],
+  "icons": [
+    {
+      "src": "/icons/asim-medallion-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/asim-medallion-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/asim-medallion-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mobile Control Panel",
+      "short_name": "Control",
+      "description": "Edit projects, bio, skills & publish live from mobile",
+      "url": "/#admin",
+      "icons": [{ "src": "/icons/asim-medallion-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Creative Studio",
+      "short_name": "Studio",
+      "description": "AI Content & Creative Studio showcase",
+      "url": "/#studio",
+      "icons": [{ "src": "/icons/asim-medallion-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Install & QR Share",
+      "short_name": "Install",
+      "description": "Install ASIM on mobile or share QR code",
+      "url": "/install",
+      "icons": [{ "src": "/icons/asim-medallion-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
