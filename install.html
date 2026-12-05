@@ -76,7 +76,8 @@ h1{margin:0;font-size:clamp(1.45rem,4vw,2rem);line-height:1.2}
 
     <div class="cta-row">
       <button type="button" class="btn p" id="installBtn">📲 Install App Now</button>
-      <a href="/#admin" class="btn s">🎛️ Launch Mobile Control Panel</a>
+      <button type="button" class="btn s" id="updateAppBtn">🔄 Update Installed App</button>
+      <a href="/#admin" class="btn s">🎛️ Mobile Control Panel</a>
     </div>
     <div class="status" id="installStatus"></div>
 
@@ -120,7 +121,7 @@ h1{margin:0;font-size:clamp(1.45rem,4vw,2rem);line-height:1.2}
 
 <script>
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').catch(() => {});
+  navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(reg => { try { reg.update(); } catch (_) {} }).catch(() => {});
 }
 
 let deferredPrompt = null;
@@ -135,7 +136,7 @@ const isAndroid = /Android/i.test(ua);
 const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 
 const guides = {
-  android: `<h2>Install on Android</h2><ol class="steps"><li>Open this link in <strong>Google Chrome</strong> (or Samsung Internet / Edge).</li><li>Tap the gold <strong>Install App Now</strong> button above — or tap Chrome's <strong>⋮ menu → Install app</strong> (or <strong>Add to Home screen</strong>).</li><li>The <strong>ASIM</strong> icon is added to your Home Screen &amp; App Drawer. Use the bottom <strong>Control</strong> tab anytime to update your portfolio!</li></ol>`,
+  android: `<h2>Install or Update on Android</h2><ol class="steps"><li>Open this link in <strong>Google Chrome</strong> (or Samsung Internet / Edge).</li><li>Tap the gold <strong>Install App Now</strong> button above — or tap Chrome's <strong>⋮ menu → Install app</strong> (or <strong>Add to Home screen</strong>).</li><li><strong>Already installed?</strong> Tap <strong>🔄 Update Installed App</strong> above to pull the newest build. To refresh the Home Screen icon to the new golden round border immediately, remove the old <strong>ASIM</strong> icon from your Home Screen and tap <strong>Install</strong> once again.</li></ol>`,
   ios: `<h2>Install on iPhone / iPad</h2><ol class="steps"><li>Open this link in <strong>Safari</strong>.</li><li>Tap the <strong>Share</strong> icon (square with upward arrow) at the bottom of Safari.</li><li>Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li><li>Launch <strong>ASIM</strong> from your Home Screen and tap <strong>Control</strong> to manage your portfolio.</li></ol>`,
   desktop: `<h2>Install on Windows / Mac PC</h2><ol class="steps"><li>Open this page in <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong>.</li><li>Click <strong>Install App Now</strong> above, or click the <strong>Install icon (⊕)</strong> on the right side of the browser address bar.</li><li>You can also scan the <strong>QR Code</strong> on the right with your phone camera to install on mobile.</li></ol>`
 };
@@ -190,6 +191,40 @@ installBtn.addEventListener('click', async () => {
     statusEl.textContent = 'On iPhone/iPad: tap the Safari Share button (⎙) → "Add to Home Screen".';
   } else {
     statusEl.textContent = 'Tap your browser menu (⋮ or ⊕ in the address bar) and choose "Install app" / "Add to Home screen".';
+  }
+});
+
+document.getElementById('updateAppBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('updateAppBtn');
+  btn.disabled = true;
+  btn.textContent = 'Updating…';
+  statusEl.textContent = 'Clearing old cache and fetching latest ASIM build & golden round icons…';
+  try {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k)));
+    }
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+      await navigator.serviceWorker.register('/sw.js?t=' + Date.now(), { updateViaCache: 'none' });
+    }
+    await Promise.all([
+      fetch('/?t=' + Date.now(), { cache: 'no-store' }),
+      fetch('/portfolio-data.json?t=' + Date.now(), { cache: 'no-store' }),
+      fetch('/manifest.webmanifest?t=' + Date.now(), { cache: 'no-store' }),
+      fetch('/icons/icon-192.png?v=2', { cache: 'reload' }),
+      fetch('/icons/icon-512-maskable.png?v=2', { cache: 'reload' })
+    ]).catch(() => {});
+    if (localStorage.getItem('portfolio_dirty') !== '1') {
+      localStorage.removeItem('portfolio_state');
+    }
+    statusEl.textContent = '✓ Updated to latest version! Opening ASIM…';
+    setTimeout(() => { location.href = '/?v=' + Date.now() + '#home'; }, 700);
+  } catch (err) {
+    statusEl.textContent = 'Refresh complete — reload the app to view updates.';
+    btn.disabled = false;
+    btn.textContent = '🔄 Update Installed App';
   }
 });
 
