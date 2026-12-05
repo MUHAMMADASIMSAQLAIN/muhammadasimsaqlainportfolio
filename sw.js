@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asim-portfolio-app-v12';
+const CACHE_NAME = 'asim-portfolio-app-v13';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -7,10 +7,10 @@ const APP_SHELL = [
   '/manifest.webmanifest',
   '/assets/photo.webp',
   '/assets/logo.webp',
-  '/icons/logo-transparent.png',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/apple-touch-icon.png'
+  '/icons/logo-transparent.png?v=2',
+  '/icons/icon-192.png?v=2',
+  '/icons/icon-512.png?v=2',
+  '/icons/apple-touch-icon.png?v=2'
 ];
 
 self.addEventListener('install', (event) => {
