@@ -1,13 +1,17 @@
-const CACHE_NAME = 'asim-portfolio-app-v15';
+const CACHE_NAME = 'asim-portfolio-app-v16';
 const APP_SHELL = [
   '/',
   '/index.html',
   '/install',
   '/install.html',
+  '/downloader',
+  '/downloader.html',
   '/manifest-v2.webmanifest',
   '/assets/photo.webp',
   '/assets/logo.webp',
+  '/assets/proj-5.webp',
   '/icons/logo-transparent.png?v=2',
+  '/icons/prism-app-192.png',
   '/icons/asim-medallion-192.png',
   '/icons/asim-medallion-512.png',
   '/icons/asim-medallion-maskable-512.png',
@@ -77,6 +81,9 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
+
+  // Never cache binary downloads in SW so installers stay current
+  if (url.pathname.startsWith('/downloads/')) return;
 
   // Cache-first for /assets/*, /icons/*, and static files
   event.respondWith(

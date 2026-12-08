@@ -52,6 +52,13 @@
       "description": "Install ASIM on mobile or share QR code",
       "url": "/install",
       "icons": [{ "src": "/icons/asim-medallion-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Prism Video Downloader",
+      "short_name": "Downloader",
+      "description": "Download Prism 8K Video Downloader for PC & Mobile",
+      "url": "/downloader",
+      "icons": [{ "src": "/icons/prism-app-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

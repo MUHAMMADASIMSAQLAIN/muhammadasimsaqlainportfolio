@@ -30,7 +30,7 @@
       "label": "Certificates"
     },
     {
-      "value": "5",
+      "value": "6",
       "label": "Featured projects"
     },
     {
@@ -196,6 +196,25 @@
       "live": "https://asimsaqlain.store/",
       "code": "",
       "img": "/assets/proj-4.webp",
+      "featured": true
+    },
+    {
+      "name": "Prism Video Downloader — 8K Media Studio",
+      "status": "Cross-Platform App (PC, Mobile & Web Studio) · Python + yt-dlp + FFmpeg",
+      "desc": "Built Prism Video Downloader, a cross-platform 8K Media Studio for YouTube, Facebook, TikTok, Instagram, and 1,000+ platforms supporting up to 8K UHD MP4 (automatic FFmpeg video+audio merge) and 320kbps MP3 audio. Ships with a native Windows desktop window (PyWebView), a built-in multi-device Web Studio server for Android (Termux), macOS, Linux, and iPhone/iPad Wi-Fi browsers, one-click installers, and direct Save-to-Device file streaming.",
+      "tags": [
+        "Python",
+        "yt-dlp",
+        "FFmpeg",
+        "PyWebView",
+        "HTML5 / CSS3 / JS",
+        "Multi-Device Web UI",
+        "Windows / Android / Mac"
+      ],
+      "live": "/downloader",
+      "download": "/downloads/Prism-Video-Downloader-All-Devices.zip",
+      "code": "",
+      "img": "/assets/proj-5.webp",
       "featured": true
     }
   ],
@@ -405,5 +424,5 @@
     "salt": "be1a4ac521f9de431ffb4c6f92578792",
     "hash": "c81f24512ccb7541b610ea8822bb66166239855019ab4bf1ae0ca493925fe7e0"
   },
-  "buildVersion": "2026-12-06T02:05:00Z"
+  "buildVersion": "2026-12-09T04:55:00Z"
 }
