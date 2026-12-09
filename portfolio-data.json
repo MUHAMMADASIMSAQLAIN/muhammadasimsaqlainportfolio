@@ -200,8 +200,8 @@
     },
     {
       "name": "Prism Video Downloader — 8K Media Studio",
-      "status": "Cross-Platform App (PC, Mobile & Web Studio) · Python + yt-dlp + FFmpeg",
-      "desc": "Built Prism Video Downloader, a cross-platform 8K Media Studio for YouTube, Facebook, TikTok, Instagram, and 1,000+ platforms supporting up to 8K UHD MP4 (automatic FFmpeg video+audio merge) and 320kbps MP3 audio. Ships with a native Windows desktop window (PyWebView), a built-in multi-device Web Studio server for Android (Termux), macOS, Linux, and iPhone/iPad Wi-Fi browsers, one-click installers, and direct Save-to-Device file streaming.",
+      "status": "Android App (.apk) + Live Mobile/Web Studio & Windows Desktop",
+      "desc": "Built Prism Video Downloader, a cross-platform media studio for YouTube, TikTok (No Watermark), Instagram, and Facebook. Installs natively on Android via signed APK (Prism-Video-Downloader.apk) with Android DownloadManager integration, runs live in any mobile/desktop browser (/prism), and includes a PyWebView desktop + FFmpeg 8K engine for Windows, macOS, and Linux.",
       "tags": [
         "Python",
         "yt-dlp",
@@ -211,8 +211,8 @@
         "Multi-Device Web UI",
         "Windows / Android / Mac"
       ],
-      "live": "/downloader",
-      "download": "/downloads/Prism-Video-Downloader-All-Devices.zip",
+      "live": "/prism",
+      "download": "/downloads/Prism-Video-Downloader.apk",
       "code": "",
       "img": "/assets/proj-5.webp",
       "featured": true
@@ -424,5 +424,5 @@
     "salt": "be1a4ac521f9de431ffb4c6f92578792",
     "hash": "c81f24512ccb7541b610ea8822bb66166239855019ab4bf1ae0ca493925fe7e0"
   },
-  "buildVersion": "2026-12-09T04:55:00Z"
+  "buildVersion": "2026-12-09T05:06:00Z"
 }

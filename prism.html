@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prism Video Downloader — Mobile &amp; Web Studio</title>
+<meta name="theme-color" content="#090c12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prism">
+<link rel="manifest" href="/prism.webmanifest">
+<link rel="apple-touch-icon" href="/icons/prism-app-192.png">
+<link rel="icon" href="/icons/prism-app-192.png" type="image/png">
+<style>
+:root{color-scheme:dark;--bg:#090c12;--card:#111622;--card2:#171f30;--line:rgba(255,255,255,.09);--cyan:#38bdf8;--indigo:#818cf8;--gold:#e5a823;--green:#10b981;--red:#ef4444;--text:#f8fafc;--mute:#94a3b8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(650px 380px at 90% -10%,rgba(56,189,248,.16),transparent 60%),radial-gradient(650px 380px at 5% -5%,rgba(129,140,248,.15),transparent 58%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding:16px 14px 42px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:740px;margin:0 auto;display:grid;gap:14px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:rgba(17,22,34,.85);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand b{display:block;font-size:.96rem;letter-spacing:.08em}
+.brand span{display:block;font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:.78rem;font-weight:600;cursor:pointer;font-family:inherit}
+.chip-btn.gold{border-color:rgba(229,168,35,.45);color:#f3d58a;background:rgba(229,168,35,.12)}
+.chip-btn.hidden{display:none}
+.card{background:rgba(17,22,34,.86);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+h1{margin:0;font-size:1.28rem}
+.sub{margin:4px 0 14px;color:var(--mute);font-size:.84rem}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.pill{font-size:.73rem;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--mute)}
+.pill.on{border-color:var(--cyan);color:#7dd3fc;background:rgba(56,189,248,.12)}
+.url-wrap{display:flex;gap:8px;background:#090c12;border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 12px;align-items:center}
+.url-wrap:focus-within{border-color:var(--cyan)}
+.url-wrap input{flex:1;min-width:0;background:none;border:0;color:var(--text);font-size:.92rem;outline:none;font-family:inherit}
+.paste-btn{padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:.8rem;font-weight:600;cursor:pointer;flex-shrink:0}
+.go-btn{width:100%;margin-top:12px;height:48px;border:0;border-radius:13px;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
+.go-btn:disabled{opacity:.6;cursor:wait}
+.alert{margin-top:12px;padding:10px 12px;border-radius:11px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#fca5a5;font-size:.82rem;display:none}
+.alert.show{display:block}
+.preview{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.preview.show{display:block}
+.meta{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.meta img{width:118px;height:68px;object-fit:cover;border-radius:10px;background:#090c12;flex-shrink:0}
+.meta-txt{min-width:0}
+.meta-txt h2{margin:0;font-size:.95rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta-txt p{margin:4px 0 0;font-size:.78rem;color:var(--mute)}
+.note{margin:10px 0;padding:9px 11px;border-radius:10px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.28);color:#bae6fd;font-size:.78rem}
+.dl-list{display:grid;gap:9px;margin-top:12px}
+.dl-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.dl-info b{display:block;font-size:.88rem}
+.dl-info span{font-size:.75rem;color:var(--mute)}
+.dl-act{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;background:linear-gradient(135deg,rgba(16,185,129,.22),rgba(56,189,248,.24));border:1px solid rgba(16,185,129,.48);color:#6ee7b7;font-weight:700;font-size:.82rem;white-space:nowrap;cursor:pointer}
+.foot-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--mute)}
+@media(max-width:520px){.meta{flex-direction:column;align-items:flex-start}.meta img{width:100%;height:auto;aspect-ratio:16/9}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <img src="/icons/prism-app-192.png" alt="Prism">
+      <div><b>PRISM</b><span>Mobile &amp; Web Studio</span></div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="chip-btn gold hidden" id="installPwaBtn">📲 Install App</button>
+      <a href="/downloader" class="chip-btn">PC / 8K Setup</a>
+      <a href="/#projects" class="chip-btn" id="backPort">Portfolio</a>
+    </div>
+  </header>
+
+  <section class="card">
+    <h1>Paste Video Link</h1>
+    <p class="sub">Download MP4 videos &amp; Audio directly on Mobile or PC. Supports YouTube, TikTok &amp; public video links.</p>
+
+    <div class="pills" id="plats">
+      <span class="pill" data-p="youtube">YouTube</span>
+      <span class="pill" data-p="tiktok">TikTok (No Watermark)</span>
+      <span class="pill" data-p="instagram">Instagram</span>
+      <span class="pill" data-p="facebook">Facebook</span>
+    </div>
+
+    <div class="url-wrap">
+      <input type="url" id="urlInput" placeholder="https://www.youtube.com/watch?v=... or TikTok link" autocomplete="off" spellcheck="false">
+      <button type="button" class="paste-btn" id="pasteBtn">Paste</button>
+    </div>
+
+    <button type="button" class="go-btn" id="fetchBtn">⚡ Fetch Video &amp; Download Options</button>
+    <div class="alert" id="alertBox"></div>
+
+    <div class="preview" id="previewBox">
+      <div class="meta">
+        <img id="pThumb" src="" alt="Preview">
+        <div class="meta-txt">
+          <h2 id="pTitle">Video Title</h2>
+          <p id="pMeta"></p>
+        </div>
+      </div>
+      <div class="note" id="pNote" style="display:none"></div>
+      <div class="dl-list" id="dlList"></div>
+    </div>
+  </section>
+
+  <section class="card foot-card" id="androidTip">
+    <span>Built by <strong>Muhammad Asim Saqlain</strong></span>
+    <a href="/downloads/Prism-Video-Downloader.apk" download class="chip-btn gold" id="apkFooterLink">⬇ Get Android App (.apk)</a>
+  </section>
+</div>
+
+<script>
+const isNativeAndroid = typeof window.PrismNative !== 'undefined' || new URLSearchParams(location.search).get('android_app') === '1';
+if (isNativeAndroid) {
+  document.getElementById('apkFooterLink').style.display = 'none';
+  document.getElementById('installPwaBtn').style.display = 'none';
+}
+
+let deferredPrompt = null;
+const installPwaBtn = document.getElementById('installPwaBtn');
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!isNativeAndroid) installPwaBtn.classList.remove('hidden');
+});
+installPwaBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installPwaBtn.classList.add('hidden');
+});
+
+const urlInput = document.getElementById('urlInput');
+const pasteBtn = document.getElementById('pasteBtn');
+const fetchBtn = document.getElementById('fetchBtn');
+const alertBox = document.getElementById('alertBox');
+const previewBox = document.getElementById('previewBox');
+const dlList = document.getElementById('dlList');
+const pNote = document.getElementById('pNote');
+
+function showError(msg) {
+  alertBox.textContent = msg || '';
+  alertBox.classList.toggle('show', Boolean(msg));
+}
+
+function updatePills(val) {
+  const s = (val || '').toLowerCase();
+  let match = '';
+  if (s.includes('youtu')) match = 'youtube';
+  else if (s.includes('tiktok')) match = 'tiktok';
+  else if (s.includes('insta')) match = 'instagram';
+  else if (s.includes('fb.') || s.includes('facebook')) match = 'facebook';
+  document.querySelectorAll('#plats .pill').forEach(el => el.classList.toggle('on', el.dataset.p === match));
+}
+
+urlInput.addEventListener('input', () => updatePills(urlInput.value));
+
+pasteBtn.addEventListener('click', async () => {
+  try {
+    const t = await navigator.clipboard.readText();
+    if (t) {
+      urlInput.value = t.trim();
+      updatePills(urlInput.value);
+      fetchVideo();
+    }
+  } catch {
+    showError('Tap inside the link box and paste manually.');
+  }
+});
+
+function sanitizeFilename(title, ext) {
+  const clean = String(title || 'prism-video').replace(/[^a-zA-Z0-9._-]+/g, '_').slice(0, 60).replace(/^_+|_+$/g, '');
+  return (clean || 'prism-video') + '.' + (ext || 'mp4');
+}
+
+function triggerDownload(url, filename) {
+  if (window.PrismNative && typeof window.PrismNative.downloadFile === 'function') {
+    window.PrismNative.downloadFile(url, filename);
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+async function fetchVideo() {
+  const url = urlInput.value.trim();
+  if (!url) {
+    showError('Please paste a video link first.');
+    return;
+  }
+  updatePills(url);
+  showError('');
+  previewBox.classList.remove('show');
+  fetchBtn.disabled = true;
+  fetchBtn.textContent = 'Analyzing video formats…';
+
+  try {
+    const res = await fetch('/api/prism', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url })
+    });
+    const data = await res.json();
+    if (!data || !data.ok) {
+      showError((data && data.error) || 'Could not extract video formats from this URL.');
+      return;
+    }
+
+    document.getElementById('pThumb').src = data.thumbnail || '/icons/prism-app-192.png';
+    document.getElementById('pTitle').textContent = data.title || 'Video';
+    document.getElementById('pMeta').textContent = `${data.platform?.name || 'Video'} · ${data.uploader || ''} · ${data.duration_text || '--:--'}`;
+    if (data.note) {
+      pNote.textContent = data.note;
+      pNote.style.display = 'block';
+    } else {
+      pNote.style.display = 'none';
+    }
+
+    dlList.innerHTML = '';
+    (data.downloads || []).forEach(opt => {
+      const row = document.createElement('div');
+      row.className = 'dl-item';
+      const info = document.createElement('div');
+      info.className = 'dl-info';
+      const b = document.createElement('b');
+      b.textContent = opt.label;
+      const sp = document.createElement('span');
+      sp.textContent = opt.size ? `${opt.badge} · ${opt.size}` : opt.badge;
+      info.append(b, sp);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'dl-act';
+      btn.textContent = '⬇ Download';
+      btn.addEventListener('click', () => triggerDownload(opt.url, sanitizeFilename(data.title, opt.ext)));
+
+      row.append(info, btn);
+      dlList.appendChild(row);
+    });
+
+    previewBox.classList.add('show');
+  } catch (err) {
+    showError('Network error while checking video link. Please try again.');
+  } finally {
+    fetchBtn.disabled = false;
+    fetchBtn.textContent = '⚡ Fetch Video & Download Options';
+  }
+}
+
+fetchBtn.addEventListener('click', fetchVideo);
+urlInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') fetchVideo(); });
+</script>
+</body>
+</html>

@@ -89,10 +89,10 @@ h1{margin:0;font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.18}
 
     <div class="cta-row" id="download">
       <a href="/downloads/Prism-Video-Downloader-Windows.zip" download class="btn p" id="primaryDlBtn">⬇ Download for Windows PC (.zip · 47 KB)</a>
-      <a href="/downloads/Prism-Video-Downloader-All-Devices.zip" download class="btn s">📱 Download Universal / All Devices (.zip)</a>
-      <a href="http://127.0.0.1:8765" target="_blank" rel="noopener" class="btn c" id="launchLocalBtn">🚀 Open Local Studio (:8765)</a>
+      <a href="/prism" class="btn c" id="launchWebBtn">📱 Open Live App (PC &amp; Mobile)</a>
+      <a href="/downloads/Prism-Video-Downloader.apk" download="Prism-Video-Downloader.apk" class="btn s" id="apkDlBtn">🤖 Download Android App (.apk · 57 KB)</a>
     </div>
-    <div class="status" id="dlStatus">Ready — select your device below for 1-step setup on PC, Mobile, Mac, or iPhone.</div>
+    <div class="status" id="dlStatus">Ready — select your device below or open the live mobile/web downloader directly.</div>
 
     <div class="grid">
       <div class="box">
@@ -161,20 +161,20 @@ const MAC_LINUX_CMD = 'curl -fsSL https://muhammadasimsaqlain-portfolio.vercel.a
 
 const guides = {
   windows: {
-    html: '<h2>Windows 10 / 11 PC</h2><ol class="steps"><li>Click <strong>Download for Windows PC</strong> above and extract <code>Prism-Video-Downloader-Windows.zip</code>.</li><li>Double-click <strong>Install &amp; Launch Prism.bat</strong> — it automatically configures Python, FFmpeg, creates a Desktop shortcut, and opens the app.</li><li>Want to use it from your phone too? Double-click <strong>Start Web Mode (PC + Mobile WiFi).bat</strong> and open the displayed LAN URL on mobile.</li></ol>',
+    html: '<h2>Windows 10 / 11 PC</h2><ol class="steps"><li>Click <strong>Download for Windows PC</strong> above and extract <code>Prism-Video-Downloader-Windows.zip</code>.</li><li>Double-click <strong>Install &amp; Launch Prism.bat</strong> — it automatically configures Python, FFmpeg, creates a Desktop shortcut, and opens the app.</li><li>Want to use it right now without installing? Click <strong>Open Live App</strong> above (<code>/prism</code>).</li></ol>',
     cmd: 'https://muhammadasimsaqlain-portfolio.vercel.app/downloads/Prism-Video-Downloader-Windows.zip'
   },
   android: {
-    html: '<h2>Android Mobile &amp; Tablet (No PC Needed)</h2><ol class="steps"><li>Download the <strong>Universal / All Devices (.zip)</strong> above, OR install <strong>Termux</strong> (from F-Droid/GitHub) for 1-command automatic setup.</li><li>Paste the command below into Termux (fetches from this portal, installs Python + FFmpeg + yt-dlp, and saves directly into your Phone Downloads).</li><li>Open Chrome at <code>http://127.0.0.1:8765</code> — tap Chrome <strong>⋮ → Add to Home screen</strong> to install it as a mobile app!</li></ol>',
-    cmd: TERMUX_CMD
+    html: '<h2>Android Mobile &amp; Tablet (No Zip · Direct App Install)</h2><ol class="steps"><li>Tap <strong>Install Android App (.apk)</strong> above to download <code>Prism-Video-Downloader.apk</code> directly (57 KB).</li><li>Tap the downloaded notification and tap <strong>Install</strong> (allow Chrome app installs once if Android asks) — the <strong>Prism Video Downloader</strong> icon appears on your Home Screen and saves videos directly into your phone Downloads!</li><li>Prefer browser install with zero APK? Tap <strong>Open Live App</strong> (<code>/prism</code>) and tap <strong>📲 Install App</strong> at the top.</li></ol>',
+    cmd: 'https://muhammadasimsaqlain-portfolio.vercel.app/downloads/Prism-Video-Downloader.apk'
   },
   maclinux: {
-    html: '<h2>macOS &amp; Linux</h2><ol class="steps"><li>Download <strong>Universal / All Devices (.zip)</strong> above and extract, OR run the 1-line terminal command below.</li><li>Runs Web Studio at <code>http://127.0.0.1:8765</code> (or run <code>./install_and_run.sh</code> without <code>--web</code> for desktop window mode).</li></ol>',
+    html: '<h2>macOS &amp; Linux</h2><ol class="steps"><li>Use <strong>Open Live App</strong> (<code>/prism</code>) immediately in Safari/Chrome, OR run the 1-line terminal setup below for full local 8K FFmpeg mode.</li><li>Desktop source archive: <a href="/downloads/Prism-Video-Downloader-All-Devices.zip" download style="color:var(--gold2);text-decoration:underline">Prism-Video-Downloader-All-Devices.zip</a>.</li></ol>',
     cmd: MAC_LINUX_CMD
   },
   ios: {
-    html: '<h2>iPhone, iPad, Smart TV &amp; Any Browser</h2><ol class="steps"><li>Start <strong>Start Web Mode (PC + Mobile WiFi).bat</strong> on your Windows PC (or <code>./install_and_run.sh --web</code> on Mac/Linux).</li><li>Open the printed Wi-Fi URL (e.g. <code>http://192.168.x.x:8765</code>) in Safari or any browser on the same Wi-Fi network.</li><li>Paste any YouTube, TikTok, Instagram, or Facebook link, pick 8K/4K/1080p/MP3, and tap <strong>Save to Device ↓</strong>.</li></ol>',
-    cmd: 'http://127.0.0.1:8765'
+    html: '<h2>iPhone, iPad, Smart TV &amp; Any Browser</h2><ol class="steps"><li>Tap <strong>Open Live App</strong> above to open <code>/prism</code> cleanly in Safari or any mobile browser.</li><li>In Safari, tap <strong>Share → Add to Home Screen</strong> to keep Prism Video Downloader as an icon on your iPhone/iPad!</li><li>Paste any video link, pick MP4 / Audio, and tap Download.</li></ol>',
+    cmd: 'https://muhammadasimsaqlain-portfolio.vercel.app/prism'
   }
 };
 
@@ -189,13 +189,17 @@ document.querySelectorAll('.pill').forEach(p => p.addEventListener('click', () =
 
 if (isAndroid) {
   devBadge.textContent = 'Android Mobile Detected';
-  primaryDlBtn.href = '/downloads/Prism-Video-Downloader-All-Devices.zip';
-  primaryDlBtn.textContent = '⬇ Download for Android / All Devices (.zip · 48 KB)';
+  primaryDlBtn.href = '/downloads/Prism-Video-Downloader.apk';
+  primaryDlBtn.setAttribute('download', 'Prism-Video-Downloader.apk');
+  primaryDlBtn.textContent = '🤖 Download & Install Android App (.apk · 57 KB)';
+  document.getElementById('apkDlBtn').style.display = 'none';
   selectOS('android');
 } else if (isIOS) {
   devBadge.textContent = 'iPhone / iPad Detected';
-  primaryDlBtn.href = '/downloads/Prism-Video-Downloader-All-Devices.zip';
-  primaryDlBtn.textContent = '⬇ Download Universal Package (.zip · 48 KB)';
+  primaryDlBtn.href = '/prism';
+  primaryDlBtn.removeAttribute('download');
+  primaryDlBtn.textContent = '📱 Open & Install on iPhone / iPad';
+  document.getElementById('apkDlBtn').style.display = 'none';
   selectOS('ios');
 } else if (isMacOrLinux) {
   devBadge.textContent = 'macOS / Linux PC Detected';
