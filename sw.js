@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asim-portfolio-app-v17';
+const CACHE_NAME = 'asim-portfolio-app-v18';
 const APP_SHELL = [
   '/',
   '/index.html',

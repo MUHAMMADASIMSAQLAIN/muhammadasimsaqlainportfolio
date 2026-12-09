@@ -1,11 +1,19 @@
 // api/prism.js
-// Cross-Device Media Extractor for Prism Video Downloader Web & Android App
+// Cross-Device Media Extractor with Desktop Parity for Prism Video Downloader
 
 const YT_VR_CLIENT = {
   clientName: 'ANDROID_VR',
   clientVersion: '1.60.19',
   osName: 'Android',
   osVersion: '14',
+};
+
+const RESOLUTION_HEIGHTS = {
+  '8k': 4320,
+  '4k': 2160,
+  '2k': 1440,
+  '1080p': 1080,
+  '720p': 720,
 };
 
 function sendJson(res, status, data) {
@@ -28,13 +36,13 @@ function normalizeUrl(raw) {
 function detectPlatform(urlStr) {
   try {
     const h = new URL(urlStr).hostname.toLowerCase();
-    if (/(youtube\.com|youtu\.be|youtube-nocookie\.com)/.test(h)) return { id: 'youtube', name: 'YouTube' };
-    if (/(tiktok\.com|vm\.tiktok\.com|vt\.tiktok\.com)/.test(h)) return { id: 'tiktok', name: 'TikTok' };
-    if (/(facebook\.com|fb\.watch|fb\.com)/.test(h)) return { id: 'facebook', name: 'Facebook' };
-    if (/(instagram\.com|instagr\.am)/.test(h)) return { id: 'instagram', name: 'Instagram' };
-    return { id: 'other', name: h.replace(/^www\./, '') };
+    if (/(youtube\.com|youtu\.be|youtube-nocookie\.com)/.test(h)) return { id: 'youtube', name: 'YouTube', supported: 'true' };
+    if (/(tiktok\.com|vm\.tiktok\.com|vt\.tiktok\.com)/.test(h)) return { id: 'tiktok', name: 'TikTok', supported: 'true' };
+    if (/(facebook\.com|fb\.watch|fb\.com|m\.facebook\.com)/.test(h)) return { id: 'facebook', name: 'Facebook', supported: 'true' };
+    if (/(instagram\.com|instagr\.am)/.test(h)) return { id: 'instagram', name: 'Instagram', supported: 'true' };
+    return { id: 'other', name: h.replace(/^www\./, ''), supported: 'true' };
   } catch {
-    return { id: 'unknown', name: 'Unknown URL' };
+    return { id: 'unknown', name: 'Unknown URL', supported: 'false' };
   }
 }
 
@@ -71,6 +79,15 @@ function formatBytes(n) {
   return Math.round(v / 1024) + ' KB';
 }
 
+function buildAvailability(maxHeight, hasAudio) {
+  const avail = {};
+  for (const [k, h] of Object.entries(RESOLUTION_HEIGHTS)) {
+    avail[k] = maxHeight > 0 ? maxHeight >= Math.floor(h * 0.9) : true;
+  }
+  avail.audio = Boolean(hasAudio);
+  return avail;
+}
+
 async function inspectYouTube(urlStr) {
   const videoId = extractYouTubeId(urlStr);
   if (!videoId) throw new Error('Invalid YouTube video URL.');
@@ -96,61 +113,110 @@ async function inspectYouTube(urlStr) {
   const thumbs = vd.thumbnail?.thumbnails || [];
   const thumb = (thumbs[thumbs.length - 1] && thumbs[thumbs.length - 1].url) || `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 
-  const options = [];
-  const seen = new Set();
+  // Pick best muxed Video+Audio stream
+  const muxed = (sd.formats || [])
+    .filter((f) => f.url)
+    .sort((a, b) => (b.height || 0) - (a.height || 0));
+  const bestMuxed = muxed[0] || null;
+  const muxedOption = bestMuxed ? {
+    id: 'mux-' + (bestMuxed.qualityLabel || bestMuxed.height || 'mp4'),
+    label: `MP4 · ${bestMuxed.qualityLabel || (bestMuxed.height + 'p')} (Ready Video+Audio)`,
+    badge: bestMuxed.qualityLabel || 'MP4',
+    ext: 'mp4',
+    size: formatBytes(bestMuxed.contentLength),
+    url: bestMuxed.url,
+    type: 'video',
+    muxed: true,
+    height: Number(bestMuxed.height || 360),
+  } : null;
 
-  // Muxed progressive MP4 streams (ready to download with audio on mobile)
-  for (const f of sd.formats || []) {
-    if (!f.url) continue;
-    const q = f.qualityLabel || (f.height ? `${f.height}p` : 'MP4');
-    const key = `mux-${q}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    options.push({
-      id: key,
-      label: `MP4 · ${q} (Video + Audio)`,
-      badge: q,
-      ext: 'mp4',
-      size: formatBytes(f.contentLength),
-      url: f.url,
-      type: 'video',
-    });
-  }
-
-  // Best Audio stream (M4A / WebM)
+  // Pick best audio stream (prefer M4A for wide mobile playback compatibility)
   const audioFormats = (sd.adaptiveFormats || [])
     .filter((f) => f.url && String(f.mimeType || '').startsWith('audio/'))
     .sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
+  const bestAudio = audioFormats.find((f) => String(f.mimeType).includes('mp4')) || audioFormats[0] || null;
+  const audioExt = bestAudio && String(bestAudio.mimeType).includes('mp4') ? 'm4a' : 'webm';
+  const audioOption = bestAudio ? {
+    id: 'audio-best',
+    label: `Audio · ${Math.round((bestAudio.bitrate || 128000) / 1000)}kbps (${audioExt.toUpperCase()})`,
+    badge: audioExt.toUpperCase(),
+    ext: audioExt,
+    size: formatBytes(bestAudio.contentLength),
+    url: bestAudio.url,
+    type: 'audio',
+    muxed: true,
+    height: 0,
+  } : null;
 
-  const m4aAudio = audioFormats.find((f) => String(f.mimeType).includes('mp4')) || audioFormats[0];
-  if (m4aAudio) {
-    const ext = String(m4aAudio.mimeType).includes('mp4') ? 'm4a' : 'webm';
-    options.push({
-      id: 'audio-best',
-      label: `Audio · ${Math.round((m4aAudio.bitrate || 128000) / 1000)}kbps (${ext.toUpperCase()})`,
-      badge: 'AUDIO',
-      ext,
-      size: formatBytes(m4aAudio.contentLength),
-      url: m4aAudio.url,
-      type: 'audio',
+  // Gather adaptive video streams (prefer MP4 over WebM per height)
+  const videoStreams = (sd.adaptiveFormats || [])
+    .filter((f) => f.url && String(f.mimeType || '').startsWith('video/') && f.height)
+    .sort((a, b) => {
+      const hDiff = (b.height || 0) - (a.height || 0);
+      if (hDiff !== 0) return hDiff;
+      const aMp4 = String(a.mimeType).includes('mp4') ? 1 : 0;
+      const bMp4 = String(b.mimeType).includes('mp4') ? 1 : 0;
+      if (bMp4 !== aMp4) return bMp4 - aMp4;
+      return (b.bitrate || 0) - (a.bitrate || 0);
     });
+
+  const maxHeight = Math.max(
+    0,
+    ...(sd.formats || []).map((f) => Number(f.height || 0)),
+    ...videoStreams.map((f) => Number(f.height || 0))
+  );
+
+  // Build exact desktop-matching resolution_map for 8k, 4k, 2k, 1080p, 720p, audio
+  const resolution_map = {};
+  for (const [resKey, targetH] of Object.entries(RESOLUTION_HEIGHTS)) {
+    const cap = Math.floor(targetH * 1.05);
+    const pick = videoStreams.find((f) => Number(f.height) <= cap) || videoStreams[videoStreams.length - 1] || bestMuxed;
+    if (pick) {
+      const isMp4 = String(pick.mimeType || '').includes('mp4');
+      const actualH = Number(pick.height || 0);
+      const isProgressive = muxed.some((m) => m.itag === pick.itag);
+      resolution_map[resKey] = {
+        id: resKey,
+        badge: `${actualH}p`,
+        label: `${actualH}p ${isMp4 ? 'MP4' : 'WEBM'}`,
+        ext: isMp4 ? 'mp4' : 'webm',
+        size: formatBytes(pick.contentLength),
+        url: pick.url,
+        height: actualH,
+        muxed: isProgressive,
+        companionAudioUrl: isProgressive ? '' : (audioOption ? audioOption.url : ''),
+        companionAudioExt: isProgressive ? '' : audioExt,
+      };
+    }
+  }
+  if (audioOption) {
+    resolution_map.audio = audioOption;
   }
 
-  // Track max adaptive height so user knows if desktop/Termux FFmpeg offers 1080p/4K/8K
-  const maxAdaptiveHeight = Math.max(0, ...(sd.adaptiveFormats || []).map((f) => Number(f.height || 0)));
+  const available_resolutions = buildAvailability(maxHeight, Boolean(audioOption));
+
+  const downloads = [];
+  if (muxedOption) downloads.push(muxedOption);
+  if (resolution_map['1080p'] && !downloads.some((d) => d.url === resolution_map['1080p'].url)) {
+    downloads.push({ ...resolution_map['1080p'], label: `1080p Full HD Video Stream` });
+  }
+  if (audioOption) downloads.push(audioOption);
 
   return {
     ok: true,
-    platform: { id: 'youtube', name: 'YouTube' },
+    url: urlStr,
+    platform: { id: 'youtube', name: 'YouTube', supported: 'true' },
     title: vd.title || 'YouTube Video',
     uploader: vd.author || 'YouTube Creator',
+    duration: Number(vd.lengthSeconds || 0),
     duration_text: formatDuration(vd.lengthSeconds),
     thumbnail: thumb,
-    max_height: maxAdaptiveHeight,
-    note: maxAdaptiveHeight >= 1080
-      ? `Mobile direct mode includes ready-to-play MP4 & Audio. Full ${maxAdaptiveHeight >= 2160 ? '4K/8K' : '1080p+'} FFmpeg merging is supported in Windows / Wi-Fi Studio.`
-      : '',
-    downloads: options,
+    max_height: maxHeight,
+    available_resolutions,
+    resolution_map,
+    muxed_fallback: muxedOption,
+    downloads,
+    note: '',
   };
 }
 
@@ -165,27 +231,40 @@ async function inspectTikTok(urlStr) {
     throw new Error((j && j.msg) || 'Could not extract TikTok video.');
   }
   const d = j.data;
-  const options = [];
-  if (d.hdplay) {
-    options.push({ id: 'tt-hd', label: 'MP4 · HD No Watermark', badge: 'HD MP4', ext: 'mp4', size: formatBytes(d.hd_size), url: d.hdplay, type: 'video' });
+  const hdOpt = d.hdplay ? {
+    id: 'tt-hd', label: '1080p HD No Watermark (MP4)', badge: '1080p HD', ext: 'mp4', size: formatBytes(d.hd_size), url: d.hdplay, type: 'video', muxed: true, height: 1080,
+  } : null;
+  const sdOpt = d.play ? {
+    id: 'tt-sd', label: '720p No Watermark (MP4)', badge: '720p MP4', ext: 'mp4', size: formatBytes(d.size), url: d.play, type: 'video', muxed: true, height: 720,
+  } : null;
+  const mp3Opt = d.music ? {
+    id: 'tt-mp3', label: 'Audio Only (MP3)', badge: 'MP3', ext: 'mp3', size: '', url: d.music, type: 'audio', muxed: true, height: 0,
+  } : null;
+
+  const bestVid = hdOpt || sdOpt;
+  const maxHeight = hdOpt ? 1080 : 720;
+  const resolution_map = {};
+  for (const resKey of ['8k', '4k', '2k', '1080p']) {
+    if (bestVid) resolution_map[resKey] = { ...bestVid, id: resKey };
   }
-  if (d.play) {
-    options.push({ id: 'tt-sd', label: 'MP4 · Standard No Watermark', badge: 'MP4', ext: 'mp4', size: formatBytes(d.size), url: d.play, type: 'video' });
-  }
-  if (d.music) {
-    options.push({ id: 'tt-mp3', label: 'Audio · Original Sound MP3', badge: 'MP3', ext: 'mp3', size: '', url: d.music, type: 'audio' });
-  }
+  if (sdOpt || bestVid) resolution_map['720p'] = { ...(sdOpt || bestVid), id: '720p' };
+  if (mp3Opt) resolution_map.audio = mp3Opt;
 
   return {
     ok: true,
-    platform: { id: 'tiktok', name: 'TikTok' },
+    url: urlStr,
+    platform: { id: 'tiktok', name: 'TikTok', supported: 'true' },
     title: d.title || 'TikTok Video',
     uploader: (d.author && (d.author.nickname || d.author.unique_id)) || 'TikTok Creator',
+    duration: Number(d.duration || 0),
     duration_text: formatDuration(d.duration),
     thumbnail: d.cover || d.origin_cover || '',
-    max_height: 1080,
+    max_height: maxHeight,
+    available_resolutions: buildAvailability(maxHeight, Boolean(mp3Opt)),
+    resolution_map,
+    muxed_fallback: sdOpt || hdOpt,
+    downloads: [hdOpt, sdOpt, mp3Opt].filter(Boolean),
     note: '',
-    downloads: options,
   };
 }
 
@@ -210,21 +289,29 @@ async function inspectGenericMeta(urlStr, platform) {
   const thumb = pickMeta('og:image') || pickMeta('twitter:image') || '';
 
   if (!videoUrl) {
-    throw new Error(`${platform.name} requires local yt-dlp session/cookies for this post. Open Downloaders (/downloader) for Windows/Termux full support.`);
+    throw new Error(`${platform.name} private/session links require desktop yt-dlp. Public posts work directly here.`);
   }
+
+  const opt = {
+    id: 'direct-mp4', label: 'MP4 · Direct Media Stream', badge: '720p MP4', ext: 'mp4', size: '', url: videoUrl, type: 'video', muxed: true, height: 720,
+  };
+  const resolution_map = { '8k': opt, '4k': opt, '2k': opt, '1080p': opt, '720p': opt };
 
   return {
     ok: true,
+    url: urlStr,
     platform,
     title,
     uploader: platform.name,
+    duration: 0,
     duration_text: '--:--',
     thumbnail: thumb,
     max_height: 720,
+    available_resolutions: buildAvailability(720, false),
+    resolution_map,
+    muxed_fallback: opt,
+    downloads: [opt],
     note: '',
-    downloads: [
-      { id: 'direct-mp4', label: 'MP4 · Direct Media Stream', badge: 'MP4', ext: 'mp4', size: '', url: videoUrl, type: 'video' },
-    ],
   };
 }
 

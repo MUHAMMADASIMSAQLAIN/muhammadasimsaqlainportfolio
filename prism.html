@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Prism Video Downloader — Mobile &amp; Web Studio</title>
+<title>Prism Video Downloader — 8K Media Studio</title>
 <meta name="theme-color" content="#090c12">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,250 +12,738 @@
 <link rel="apple-touch-icon" href="/icons/prism-app-192.png">
 <link rel="icon" href="/icons/prism-app-192.png" type="image/png">
 <style>
-:root{color-scheme:dark;--bg:#090c12;--card:#111622;--card2:#171f30;--line:rgba(255,255,255,.09);--cyan:#38bdf8;--indigo:#818cf8;--gold:#e5a823;--green:#10b981;--red:#ef4444;--text:#f8fafc;--mute:#94a3b8}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(650px 380px at 90% -10%,rgba(56,189,248,.16),transparent 60%),radial-gradient(650px 380px at 5% -5%,rgba(129,140,248,.15),transparent 58%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding:16px 14px 42px}
+:root{
+  --bg-base:#090c12;
+  --bg-elevated:rgba(17,22,34,.82);
+  --bg-surface:rgba(24,31,47,.78);
+  --bg-surface-hover:rgba(33,42,64,.88);
+  --border-subtle:rgba(255,255,255,.08);
+  --border-strong:rgba(255,255,255,.16);
+  --text-primary:#f8fafc;
+  --text-secondary:#94a3b8;
+  --text-muted:#64748b;
+  --accent:#38bdf8;
+  --accent-indigo:#818cf8;
+  --accent-pink:#f472b6;
+  --success:#10b981;
+  --danger:#ef4444;
+  --radius-lg:16px;
+  --radius-md:12px;
+  --radius-sm:8px;
+  --font-sans:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --font-mono:"Cascadia Code",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--bg-base);color:var(--text-primary);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:740px;margin:0 auto;display:grid;gap:14px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:rgba(17,22,34,.85);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;gap:10px}
-.brand img{width:34px;height:34px;border-radius:9px}
-.brand b{display:block;font-size:.96rem;letter-spacing:.08em}
-.brand span{display:block;font-size:.7rem;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase}
-.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.chip-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:.78rem;font-weight:600;cursor:pointer;font-family:inherit}
-.chip-btn.gold{border-color:rgba(229,168,35,.45);color:#f3d58a;background:rgba(229,168,35,.12)}
-.chip-btn.hidden{display:none}
-.card{background:rgba(17,22,34,.86);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
-h1{margin:0;font-size:1.28rem}
-.sub{margin:4px 0 14px;color:var(--mute);font-size:.84rem}
-.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.pill{font-size:.73rem;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--mute)}
-.pill.on{border-color:var(--cyan);color:#7dd3fc;background:rgba(56,189,248,.12)}
-.url-wrap{display:flex;gap:8px;background:#090c12;border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 12px;align-items:center}
-.url-wrap:focus-within{border-color:var(--cyan)}
-.url-wrap input{flex:1;min-width:0;background:none;border:0;color:var(--text);font-size:.92rem;outline:none;font-family:inherit}
-.paste-btn{padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:.8rem;font-weight:600;cursor:pointer;flex-shrink:0}
-.go-btn{width:100%;margin-top:12px;height:48px;border:0;border-radius:13px;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
-.go-btn:disabled{opacity:.6;cursor:wait}
-.alert{margin-top:12px;padding:10px 12px;border-radius:11px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#fca5a5;font-size:.82rem;display:none}
-.alert.show{display:block}
-.preview{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
-.preview.show{display:block}
-.meta{display:flex;gap:12px;align-items:center;margin-bottom:14px}
-.meta img{width:118px;height:68px;object-fit:cover;border-radius:10px;background:#090c12;flex-shrink:0}
-.meta-txt{min-width:0}
-.meta-txt h2{margin:0;font-size:.95rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.meta-txt p{margin:4px 0 0;font-size:.78rem;color:var(--mute)}
-.note{margin:10px 0;padding:9px 11px;border-radius:10px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.28);color:#bae6fd;font-size:.78rem}
-.dl-list{display:grid;gap:9px;margin-top:12px}
-.dl-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
-.dl-info b{display:block;font-size:.88rem}
-.dl-info span{font-size:.75rem;color:var(--mute)}
-.dl-act{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;background:linear-gradient(135deg,rgba(16,185,129,.22),rgba(56,189,248,.24));border:1px solid rgba(16,185,129,.48);color:#6ee7b7;font-weight:700;font-size:.82rem;white-space:nowrap;cursor:pointer}
-.foot-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--mute)}
-@media(max-width:520px){.meta{flex-direction:column;align-items:flex-start}.meta img{width:100%;height:auto;aspect-ratio:16/9}}
+.ambient-glow{position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0;opacity:.28}
+.ambient-glow-1{width:420px;height:420px;background:radial-gradient(circle,#0284c7,transparent 70%);top:-160px;left:-80px}
+.ambient-glow-2{width:400px;height:400px;background:radial-gradient(circle,#6366f1,transparent 70%);bottom:-160px;right:-80px}
+.app-shell{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100vh;background:linear-gradient(180deg,rgba(13,17,26,.92) 0%,rgba(9,12,18,.98) 100%)}
+
+/* Titlebar */
+.titlebar{min-height:54px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border-subtle);background:rgba(11,15,23,.9);backdrop-filter:blur(18px);position:sticky;top:0;z-index:20}
+.titlebar-left{display:flex;align-items:center;gap:10px}
+.brand-mark{width:28px;height:28px;display:grid;place-items:center;flex-shrink:0}
+.brand-mark svg{width:26px;height:26px}
+.brand-text{display:flex;align-items:baseline;gap:8px}
+.brand-name{font-weight:700;font-size:14px;letter-spacing:.14em;color:var(--text-primary)}
+.brand-tag{font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--accent)}
+
+.titlebar-center{display:flex;align-items:center;justify-content:center}
+.platform-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.platform-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:600;color:var(--text-secondary);background:rgba(255,255,255,.04);border:1px solid var(--border-subtle);transition:.2s}
+.platform-pill.active{color:#fff;background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.48)}
+.dot{width:6px;height:6px;border-radius:50%}
+.dot-yt{background:#ef4444}.dot-fb{background:#3b82f6}.dot-tt{background:#2dd4bf}.dot-ig{background:#f472b6}
+
+.titlebar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.engine-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#6ee7b7}
+.engine-dot{width:6px;height:6px;border-radius:50%;background:var(--success);box-shadow:0 0 8px var(--success)}
+.top-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:8px;border:1px solid var(--border-subtle);background:rgba(255,255,255,.05);color:var(--text-secondary);font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.top-chip:hover{color:#fff;border-color:var(--border-strong)}
+.top-chip.gold{border-color:rgba(229,168,35,.45);color:#f3d58a;background:rgba(229,168,35,.12)}
+
+/* Workspace */
+.workspace{max-width:1040px;width:100%;margin:0 auto;padding:18px 16px 36px;display:flex;flex-direction:column;gap:14px}
+.glass-card{background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:16px 18px;backdrop-filter:blur(20px);box-shadow:0 12px 32px rgba(0,0,0,.28)}
+
+/* Hero Card */
+.section-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hero-title{font-size:17px;font-weight:650;letter-spacing:-.01em}
+.hero-subtitle{font-size:12.5px;color:var(--text-secondary);margin-top:2px}
+.detected-chip{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:600;color:var(--text-secondary);background:rgba(255,255,255,.04);border:1px solid var(--border-subtle)}
+.detected-chip.youtube{color:#fca5a5;border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.12)}
+.detected-chip.facebook{color:#93c5fd;border-color:rgba(59,130,246,.35);background:rgba(59,130,246,.12)}
+.detected-chip.tiktok{color:#5eead4;border-color:rgba(45,212,191,.35);background:rgba(45,212,191,.12)}
+.detected-chip.instagram{color:#f9a8d4;border-color:rgba(236,72,153,.35);background:rgba(236,72,153,.12)}
+.detected-chip.other{color:#7dd3fc;border-color:rgba(56,189,248,.35);background:rgba(56,189,248,.12)}
+.detected-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+.url-bar{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;background:rgba(9,12,18,.88);border:1px solid var(--border-strong);border-radius:var(--radius-md);transition:border-color .2s,box-shadow .2s}
+.url-bar:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.14)}
+.url-icon{width:18px;height:18px;color:var(--text-muted);flex-shrink:0}
+.url-input{flex:1;min-width:0;border:none;outline:none;background:transparent;color:var(--text-primary);font-size:13.5px;font-family:var(--font-sans)}
+.url-input::placeholder{color:var(--text-muted)}
+.icon-clear{width:28px;height:28px;border:none;border-radius:7px;background:rgba(255,255,255,.06);color:var(--text-secondary);display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.icon-clear svg{width:14px;height:14px}
+.paste-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.08);color:var(--text-primary);font-size:12.5px;font-weight:600;cursor:pointer;flex-shrink:0;font-family:inherit}
+.paste-btn svg{width:14px;height:14px}
+.paste-btn:hover{background:rgba(255,255,255,.15)}
+
+.preview-box{margin-top:12px;padding:10px;border-radius:var(--radius-md);background:rgba(255,255,255,.03);border:1px solid var(--border-subtle);display:flex;gap:14px;align-items:center}
+.preview-thumb-wrap{position:relative;width:140px;height:78px;border-radius:8px;overflow:hidden;background:#0f172a;flex-shrink:0}
+.preview-thumb-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.preview-duration{position:absolute;right:6px;bottom:6px;padding:2px 6px;border-radius:5px;background:rgba(0,0,0,.8);font-family:var(--font-mono);font-size:10.5px;font-weight:600}
+.preview-meta{flex:1;min-width:0}
+.preview-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.meta-badge{font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--text-primary)}
+.meta-badge-res{background:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(16,185,129,.3)}
+.preview-title{font-size:13.5px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.preview-author{font-size:12px;color:var(--text-secondary);margin-top:3px}
+
+.preview-loading{margin-top:10px;display:flex;align-items:center;gap:9px;font-size:12px;color:var(--text-secondary)}
+.spinner{width:14px;height:14px;border-radius:50%;border:2px solid rgba(56,189,248,.25);border-top-color:var(--accent);animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.inline-alert{margin-top:10px;padding:9px 12px;border-radius:var(--radius-sm);background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.32);color:#fca5a5;font-size:12px}
+
+/* Controls Card */
+.block-label-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.block-label{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary)}
+.block-hint{font-size:11.5px;color:var(--text-muted)}
+
+.resolution-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.res-card{position:relative;text-align:left;padding:12px 12px 10px;border-radius:var(--radius-md);background:var(--bg-surface);border:1px solid var(--border-subtle);color:var(--text-primary);cursor:pointer;transition:.18s;display:flex;flex-direction:column;gap:4px;font-family:inherit}
+.res-card:hover{background:var(--bg-surface-hover);border-color:var(--border-strong);transform:translateY(-1px)}
+.res-card.active{background:linear-gradient(145deg,rgba(56,189,248,.18),rgba(99,102,241,.16));border-color:var(--accent);box-shadow:0 0 0 1px rgba(56,189,248,.35),0 8px 20px rgba(2,132,199,.22)}
+.res-card-audio.active{background:linear-gradient(145deg,rgba(16,185,129,.22),rgba(56,189,248,.14));border-color:var(--success);box-shadow:0 0 0 1px rgba(16,185,129,.38),0 8px 20px rgba(16,185,129,.2)}
+.res-card.unavailable{opacity:.56}
+.res-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.res-name{font-size:15px;font-weight:700}
+.res-tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.08);color:var(--text-secondary)}
+.tag-ultra{background:rgba(244,114,182,.18);color:#f9a8d4}
+.tag-pro{background:rgba(129,140,248,.22);color:#c7d2fe}
+.tag-best{background:rgba(56,189,248,.2);color:#7dd3fc}
+.tag-audio{background:rgba(16,185,129,.2);color:#6ee7b7}
+.res-sub{font-size:11px;color:var(--text-secondary)}
+.res-avail{font-size:10px;color:#6ee7b7;min-height:13px}
+.res-card.unavailable .res-avail{color:var(--text-muted)}
+
+.action-row{margin-top:14px;padding-top:14px;border-top:1px solid var(--border-subtle);display:flex;align-items:flex-end;gap:14px}
+.folder-picker{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.folder-box{display:flex;align-items:center;gap:8px;height:44px;padding:0 10px 0 12px;border-radius:var(--radius-md);background:rgba(9,12,18,.8);border:1px solid var(--border-subtle)}
+.folder-icon{width:18px;height:18px;color:var(--accent);flex-shrink:0}
+.folder-path{flex:1;min-width:0;font-size:12.5px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--font-mono)}
+.folder-btn{height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--border-strong);background:rgba(255,255,255,.06);color:var(--text-primary);font-size:11.5px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center}
+
+.download-cta{position:relative;overflow:hidden;height:44px;padding:0 24px;border:none;border-radius:var(--radius-md);background:linear-gradient(135deg,#0ea5e9 0%,#6366f1 100%);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0;font-family:inherit;box-shadow:0 8px 24px rgba(14,165,233,.28);transition:transform .15s,opacity .15s}
+.download-cta svg{width:18px;height:18px}
+.download-cta:hover{transform:translateY(-1px)}
+.download-cta:disabled{opacity:.65;cursor:wait}
+
+/* Queue Card */
+.queue-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.queue-title-wrap{display:flex;align-items:center;gap:8px}
+.queue-title{font-size:14px;font-weight:650}
+.queue-count{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,.16);color:#7dd3fc}
+.ghost-btn{padding:6px 11px;border-radius:8px;border:1px solid var(--border-subtle);background:rgba(255,255,255,.04);color:var(--text-secondary);font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.ghost-btn:hover{color:#fff;background:rgba(255,255,255,.1)}
+.queue-list{display:flex;flex-direction:column;gap:10px}
+.empty-state{padding:26px 16px;text-align:center;color:var(--text-secondary);border:1px dashed var(--border-subtle);border-radius:var(--radius-md)}
+.empty-icon{width:38px;height:38px;margin:0 auto 8px;border-radius:10px;background:rgba(56,189,248,.1);color:var(--accent);display:grid;place-items:center}
+.empty-icon svg{width:20px;height:20px}
+.empty-title{font-size:13.5px;font-weight:650;color:var(--text-primary)}
+.empty-sub{font-size:12px;color:var(--text-muted);margin-top:4px}
+
+.task-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--radius-md);background:var(--bg-surface);border:1px solid var(--border-subtle)}
+.task-thumb{width:68px;height:44px;border-radius:7px;overflow:hidden;background:#0f172a;display:grid;place-items:center;flex-shrink:0;font-size:11px;font-weight:700;color:var(--text-secondary)}
+.task-thumb img{width:100%;height:100%;object-fit:cover}
+.task-body{flex:1;min-width:0}
+.task-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.task-title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:460px}
+.task-chips{display:flex;gap:5px;flex-shrink:0}
+.task-chip{font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--text-secondary)}
+.task-chip-res{background:rgba(56,189,248,.14);color:#7dd3fc}
+.task-progress-track{margin-top:7px;height:5px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.task-progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#818cf8);transition:width .25s ease}
+.task-progress-fill.completed{background:var(--success)}
+.task-progress-fill.failed{background:var(--danger)}
+.task-stats{margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--text-secondary)}
+.task-metrics{font-family:var(--font-mono);font-size:11px;color:var(--text-muted);display:flex;gap:10px}
+.task-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex-shrink:0}
+.task-btn{padding:6px 10px;border-radius:7px;border:1px solid rgba(16,185,129,.45);background:rgba(16,185,129,.16);color:#6ee7b7;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.task-btn.sec{border-color:var(--border-subtle);background:rgba(255,255,255,.06);color:var(--text-primary)}
+.hidden{display:none!important}
+
+@media (max-width:860px){
+  .resolution-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:560px){
+  .titlebar{padding:10px 12px}
+  .titlebar-center{order:3;width:100%;justify-content:flex-start}
+  .workspace{padding:14px 12px 28px}
+  .resolution-grid{grid-template-columns:repeat(2,1fr)}
+  .preview-box{flex-direction:column;align-items:flex-start}
+  .preview-thumb-wrap{width:100%;height:auto;aspect-ratio:16/9}
+  .action-row{flex-direction:column;align-items:stretch}
+  .download-cta{width:100%}
+  .task-item{flex-wrap:wrap}
+  .task-title{max-width:100%}
+  .task-actions{width:100%;justify-content:flex-end}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="topbar">
-    <div class="brand">
-      <img src="/icons/prism-app-192.png" alt="Prism">
-      <div><b>PRISM</b><span>Mobile &amp; Web Studio</span></div>
+<div class="ambient-glow ambient-glow-1"></div>
+<div class="ambient-glow ambient-glow-2"></div>
+
+<div class="app-shell">
+  <header class="titlebar">
+    <div class="titlebar-left">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none">
+          <path d="M14 2.5L25 14L14 25.5L3 14L14 2.5Z" stroke="url(#prismGrad)" stroke-width="2" fill="rgba(56,189,248,0.1)"/>
+          <path d="M14 8.5V17.5M14 17.5L10.2 13.7M14 17.5L17.8 13.7" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="prismGrad" x1="3" y1="2.5" x2="25" y2="25.5" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38BDF8"/><stop offset="0.5" stop-color="#818CF8"/><stop offset="1" stop-color="#F472B6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">PRISM</span>
+        <span class="brand-tag">8K MEDIA STUDIO</span>
+      </div>
     </div>
-    <div class="top-actions">
-      <button type="button" class="chip-btn gold hidden" id="installPwaBtn">📲 Install App</button>
-      <a href="/downloader" class="chip-btn">PC / 8K Setup</a>
-      <a href="/#projects" class="chip-btn" id="backPort">Portfolio</a>
+
+    <div class="titlebar-center">
+      <div class="platform-pills" id="platformPills">
+        <span class="platform-pill" data-platform="youtube"><span class="dot dot-yt"></span>YouTube</span>
+        <span class="platform-pill" data-platform="facebook"><span class="dot dot-fb"></span>Facebook</span>
+        <span class="platform-pill" data-platform="tiktok"><span class="dot dot-tt"></span>TikTok</span>
+        <span class="platform-pill" data-platform="instagram"><span class="dot dot-ig"></span>Instagram</span>
+      </div>
+    </div>
+
+    <div class="titlebar-right">
+      <div class="engine-badge" title="Mobile & Cloud Extractor Active">
+        <span class="engine-dot"></span>
+        <span id="engineText">Cloud Engine Ready</span>
+      </div>
+      <button type="button" class="top-chip gold hidden" id="installPwaBtn">📲 Install App</button>
+      <a href="/downloader" class="top-chip" id="pcLink">PC App</a>
+      <a href="/#projects" class="top-chip" id="portfolioLink">Portfolio</a>
     </div>
   </header>
 
-  <section class="card">
-    <h1>Paste Video Link</h1>
-    <p class="sub">Download MP4 videos &amp; Audio directly on Mobile or PC. Supports YouTube, TikTok &amp; public video links.</p>
-
-    <div class="pills" id="plats">
-      <span class="pill" data-p="youtube">YouTube</span>
-      <span class="pill" data-p="tiktok">TikTok (No Watermark)</span>
-      <span class="pill" data-p="instagram">Instagram</span>
-      <span class="pill" data-p="facebook">Facebook</span>
-    </div>
-
-    <div class="url-wrap">
-      <input type="url" id="urlInput" placeholder="https://www.youtube.com/watch?v=... or TikTok link" autocomplete="off" spellcheck="false">
-      <button type="button" class="paste-btn" id="pasteBtn">Paste</button>
-    </div>
-
-    <button type="button" class="go-btn" id="fetchBtn">⚡ Fetch Video &amp; Download Options</button>
-    <div class="alert" id="alertBox"></div>
-
-    <div class="preview" id="previewBox">
-      <div class="meta">
-        <img id="pThumb" src="" alt="Preview">
-        <div class="meta-txt">
-          <h2 id="pTitle">Video Title</h2>
-          <p id="pMeta"></p>
+  <main class="workspace">
+    <!-- Link Input & Preview Card -->
+    <section class="glass-card">
+      <div class="section-header">
+        <div>
+          <h1 class="hero-title">Paste Video Link</h1>
+          <p class="hero-subtitle">Supports YouTube, Facebook, TikTok &amp; Instagram up to 8K UHD</p>
+        </div>
+        <div class="detected-chip" id="detectedChip">
+          <span class="detected-dot"></span>
+          <span id="detectedLabel">Ready for URL</span>
         </div>
       </div>
-      <div class="note" id="pNote" style="display:none"></div>
-      <div class="dl-list" id="dlList"></div>
-    </div>
-  </section>
 
-  <section class="card foot-card" id="androidTip">
-    <span>Built by <strong>Muhammad Asim Saqlain</strong></span>
-    <a href="/downloads/Prism-Video-Downloader.apk" download class="chip-btn gold" id="apkFooterLink">⬇ Get Android App (.apk)</a>
-  </section>
+      <div class="url-bar">
+        <div class="url-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M8.5 11.5L11.5 8.5M7 14.5L5.5 16C4.12 17.38 1.88 17.38 0.5 16C-0.88 14.62 -0.88 12.38 0.5 11L3.5 8C4.88 6.62 7.12 6.62 8.5 8M13 5.5L14.5 4C15.88 2.62 18.12 2.62 19.5 4C20.88 5.38 20.88 7.62 19.5 9L16.5 12C15.12 13.38 12.88 13.38 11.5 12" transform="translate(0.5 0.5) scale(0.9)" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <input type="url" id="urlInput" class="url-input" placeholder="https://www.youtube.com/watch?v=... or TikTok / Instagram / Facebook link" autocomplete="off" spellcheck="false">
+        <button type="button" class="icon-clear hidden" id="btnClearUrl" title="Clear link" aria-label="Clear link">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="paste-btn" id="btnPaste">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="5" y="3" width="8" height="10" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M3 5.5V12.5C3 13.33 3.67 14 4.5 14H10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span>Paste</span>
+        </button>
+      </div>
+
+      <div class="preview-box hidden" id="previewBox">
+        <div class="preview-thumb-wrap">
+          <img id="previewThumb" src="" alt="Video thumbnail">
+          <span class="preview-duration" id="previewDuration">--:--</span>
+        </div>
+        <div class="preview-meta">
+          <div class="preview-badges">
+            <span class="meta-badge" id="previewPlatform">Video</span>
+            <span class="meta-badge meta-badge-res" id="previewMaxRes">Detecting...</span>
+          </div>
+          <h2 class="preview-title" id="previewTitle">Loading video details...</h2>
+          <p class="preview-author" id="previewAuthor"></p>
+        </div>
+      </div>
+
+      <div class="preview-loading hidden" id="previewLoading">
+        <span class="spinner"></span>
+        <span>Fetching video details &amp; available resolutions...</span>
+      </div>
+
+      <div class="inline-alert hidden" id="inlineAlert">
+        <span id="inlineAlertText"></span>
+      </div>
+    </section>
+
+    <!-- Resolution & Destination Controls -->
+    <section class="glass-card">
+      <div class="block-label-row">
+        <span class="block-label">Select Resolution / Audio</span>
+        <span class="block-hint" id="resolutionHint">Automatically selects best available MP4 or Audio stream</span>
+      </div>
+
+      <div class="resolution-grid" id="resolutionGrid">
+        <button type="button" class="res-card" data-res="8k">
+          <div class="res-top"><span class="res-name">8K</span><span class="res-tag tag-ultra">UHD</span></div>
+          <span class="res-sub">4320p · Master</span>
+          <span class="res-avail" data-avail="8k"></span>
+        </button>
+        <button type="button" class="res-card" data-res="4k">
+          <div class="res-top"><span class="res-name">4K</span><span class="res-tag tag-pro">2160p</span></div>
+          <span class="res-sub">Ultra HD · Cinema</span>
+          <span class="res-avail" data-avail="4k"></span>
+        </button>
+        <button type="button" class="res-card" data-res="2k">
+          <div class="res-top"><span class="res-name">2K</span><span class="res-tag">1440p</span></div>
+          <span class="res-sub">Quad HD · Crisp</span>
+          <span class="res-avail" data-avail="2k"></span>
+        </button>
+        <button type="button" class="res-card active" data-res="1080p">
+          <div class="res-top"><span class="res-name">1080p</span><span class="res-tag tag-best">FHD</span></div>
+          <span class="res-sub">Full HD · Standard</span>
+          <span class="res-avail" data-avail="1080p"></span>
+        </button>
+        <button type="button" class="res-card" data-res="720p">
+          <div class="res-top"><span class="res-name">720p</span><span class="res-tag">HD</span></div>
+          <span class="res-sub">HD · Fast &amp; Light</span>
+          <span class="res-avail" data-avail="720p"></span>
+        </button>
+        <button type="button" class="res-card res-card-audio" data-res="audio">
+          <div class="res-top"><span class="res-name">Audio</span><span class="res-tag tag-audio">MP3/M4A</span></div>
+          <span class="res-sub">High Bitrate Sound</span>
+          <span class="res-avail" data-avail="audio"></span>
+        </button>
+      </div>
+
+      <div class="action-row">
+        <div class="folder-picker">
+          <span class="block-label">Save Location</span>
+          <div class="folder-box">
+            <svg class="folder-icon" viewBox="0 0 20 20" fill="none">
+              <path d="M2.5 5.5C2.5 4.67 3.17 4 4 4H8L9.6 5.8H16C16.83 5.8 17.5 6.47 17.5 7.3V14.5C17.5 15.33 16.83 16 16 16H4C3.17 16 2.5 15.33 2.5 14.5V5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            <span class="folder-path" id="folderPath">Device Downloads Folder</span>
+            <a href="/downloads/Prism-Video-Downloader.apk" download="Prism-Video-Downloader.apk" class="folder-btn" id="apkMiniBtn">Android APK</a>
+          </div>
+        </div>
+
+        <button type="button" class="download-cta" id="btnDownload">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M10 3V13M10 13L6 9M10 13L14 9M3.5 16.5H16.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span id="downloadBtnText">Download 1080p MP4</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Queue & History -->
+    <section class="glass-card">
+      <div class="queue-header">
+        <div class="queue-title-wrap">
+          <h2 class="queue-title">Downloads</h2>
+          <span class="queue-count" id="queueCount">0</span>
+        </div>
+        <button type="button" class="ghost-btn" id="btnClearHistory">Clear Finished</button>
+      </div>
+
+      <div class="queue-list" id="queueList">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 5V21M16 21L10.5 15.5M16 21L21.5 15.5M6 26H26" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="empty-title">No downloads yet</p>
+          <p class="empty-sub">Paste any YouTube, Facebook, TikTok, or Instagram video link above and click Download.</p>
+        </div>
+      </div>
+    </section>
+  </main>
 </div>
 
 <script>
-const isNativeAndroid = typeof window.PrismNative !== 'undefined' || new URLSearchParams(location.search).get('android_app') === '1';
-if (isNativeAndroid) {
-  document.getElementById('apkFooterLink').style.display = 'none';
-  document.getElementById('installPwaBtn').style.display = 'none';
-}
+(() => {
+  const RES_DISPLAY = { '8k': '8K', '4k': '4K', '2k': '2K', '1080p': '1080p', '720p': '720p', 'audio': 'Audio' };
+  const STORAGE_KEY = 'prism_mobile_tasks_v1';
+  const isNativeAndroid = typeof window.PrismNative !== 'undefined' || new URLSearchParams(location.search).get('android_app') === '1';
 
-let deferredPrompt = null;
-const installPwaBtn = document.getElementById('installPwaBtn');
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  if (!isNativeAndroid) installPwaBtn.classList.remove('hidden');
-});
-installPwaBtn.addEventListener('click', async () => {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  await deferredPrompt.userChoice;
-  deferredPrompt = null;
-  installPwaBtn.classList.add('hidden');
-});
+  const els = {
+    platformPills: document.querySelectorAll('.platform-pill'),
+    detectedChip: document.getElementById('detectedChip'),
+    detectedLabel: document.getElementById('detectedLabel'),
+    urlInput: document.getElementById('urlInput'),
+    btnClearUrl: document.getElementById('btnClearUrl'),
+    btnPaste: document.getElementById('btnPaste'),
+    previewBox: document.getElementById('previewBox'),
+    previewThumb: document.getElementById('previewThumb'),
+    previewDuration: document.getElementById('previewDuration'),
+    previewPlatform: document.getElementById('previewPlatform'),
+    previewMaxRes: document.getElementById('previewMaxRes'),
+    previewTitle: document.getElementById('previewTitle'),
+    previewAuthor: document.getElementById('previewAuthor'),
+    previewLoading: document.getElementById('previewLoading'),
+    inlineAlert: document.getElementById('inlineAlert'),
+    inlineAlertText: document.getElementById('inlineAlertText'),
+    resCards: document.querySelectorAll('.res-card'),
+    resolutionHint: document.getElementById('resolutionHint'),
+    folderPath: document.getElementById('folderPath'),
+    btnDownload: document.getElementById('btnDownload'),
+    downloadBtnText: document.getElementById('downloadBtnText'),
+    queueList: document.getElementById('queueList'),
+    queueCount: document.getElementById('queueCount'),
+    emptyState: document.getElementById('emptyState'),
+    btnClearHistory: document.getElementById('btnClearHistory'),
+    installPwaBtn: document.getElementById('installPwaBtn'),
+    apkMiniBtn: document.getElementById('apkMiniBtn'),
+  };
 
-const urlInput = document.getElementById('urlInput');
-const pasteBtn = document.getElementById('pasteBtn');
-const fetchBtn = document.getElementById('fetchBtn');
-const alertBox = document.getElementById('alertBox');
-const previewBox = document.getElementById('previewBox');
-const dlList = document.getElementById('dlList');
-const pNote = document.getElementById('pNote');
+  if (isNativeAndroid) {
+    els.folderPath.textContent = 'Phone /Downloads';
+    els.apkMiniBtn.classList.add('hidden');
+  } else if (/iPad|iPhone|iPod/.test(navigator.userAgent)) {
+    els.folderPath.textContent = 'iPhone Files / Downloads';
+    els.apkMiniBtn.classList.add('hidden');
+  } else if (!/Android/i.test(navigator.userAgent)) {
+    els.apkMiniBtn.href = '/downloader';
+    els.apkMiniBtn.removeAttribute('download');
+    els.apkMiniBtn.textContent = 'Windows Setup';
+  }
 
-function showError(msg) {
-  alertBox.textContent = msg || '';
-  alertBox.classList.toggle('show', Boolean(msg));
-}
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (!isNativeAndroid) els.installPwaBtn.classList.remove('hidden');
+  });
+  els.installPwaBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    els.installPwaBtn.classList.add('hidden');
+  });
 
-function updatePills(val) {
-  const s = (val || '').toLowerCase();
-  let match = '';
-  if (s.includes('youtu')) match = 'youtube';
-  else if (s.includes('tiktok')) match = 'tiktok';
-  else if (s.includes('insta')) match = 'instagram';
-  else if (s.includes('fb.') || s.includes('facebook')) match = 'facebook';
-  document.querySelectorAll('#plats .pill').forEach(el => el.classList.toggle('on', el.dataset.p === match));
-}
+  const state = {
+    resolution: '1080p',
+    meta: null,
+    tasks: [],
+    inspectSeq: 0,
+    debounceTimer: null,
+  };
 
-urlInput.addEventListener('input', () => updatePills(urlInput.value));
-
-pasteBtn.addEventListener('click', async () => {
   try {
-    const t = await navigator.clipboard.readText();
-    if (t) {
-      urlInput.value = t.trim();
-      updatePills(urlInput.value);
-      fetchVideo();
-    }
+    state.tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]') || [];
   } catch {
-    showError('Tap inside the link box and paste manually.');
+    state.tasks = [];
   }
-});
 
-function sanitizeFilename(title, ext) {
-  const clean = String(title || 'prism-video').replace(/[^a-zA-Z0-9._-]+/g, '_').slice(0, 60).replace(/^_+|_+$/g, '');
-  return (clean || 'prism-video') + '.' + (ext || 'mp4');
-}
-
-function triggerDownload(url, filename) {
-  if (window.PrismNative && typeof window.PrismNative.downloadFile === 'function') {
-    window.PrismNative.downloadFile(url, filename);
-    return;
+  function saveTasks() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.tasks.slice(0, 30))); } catch {}
   }
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.target = '_blank';
-  a.rel = 'noopener';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
 
-async function fetchVideo() {
-  const url = urlInput.value.trim();
-  if (!url) {
-    showError('Please paste a video link first.');
-    return;
+  function showAlert(msg) {
+    els.inlineAlertText.textContent = msg || '';
+    els.inlineAlert.classList.toggle('hidden', !msg);
   }
-  updatePills(url);
-  showError('');
-  previewBox.classList.remove('show');
-  fetchBtn.disabled = true;
-  fetchBtn.textContent = 'Analyzing video formats…';
 
-  try {
-    const res = await fetch('/api/prism', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url })
+  function setResolution(res) {
+    state.resolution = res;
+    els.resCards.forEach((c) => c.classList.toggle('active', c.dataset.res === res));
+    if (res === 'audio') {
+      els.downloadBtnText.textContent = 'Download Audio (MP3/M4A)';
+      els.resolutionHint.textContent = 'Extracts highest bitrate audio track';
+    } else {
+      els.downloadBtnText.textContent = `Download ${RES_DISPLAY[res] || res} MP4`;
+      els.resolutionHint.textContent = 'Selects matching resolution stream (auto-fallback if lower max quality)';
+    }
+  }
+
+  function detectClientPlatform(urlStr) {
+    const s = (urlStr || '').toLowerCase().trim();
+    if (!s) return { id: 'none', name: 'Paste a link' };
+    if (s.includes('youtu')) return { id: 'youtube', name: 'YouTube' };
+    if (s.includes('tiktok')) return { id: 'tiktok', name: 'TikTok' };
+    if (s.includes('insta')) return { id: 'instagram', name: 'Instagram' };
+    if (s.includes('facebook') || s.includes('fb.')) return { id: 'facebook', name: 'Facebook' };
+    if (s.includes('.')) return { id: 'other', name: 'Web Video' };
+    return { id: 'unknown', name: 'Unknown URL' };
+  }
+
+  function updatePlatformHighlight(platform) {
+    const pid = (platform && platform.id) || 'none';
+    const pname = (platform && platform.name) || 'Paste a link';
+    els.platformPills.forEach((p) => p.classList.toggle('active', p.dataset.platform === pid));
+    els.detectedChip.className = 'detected-chip';
+    if (pid !== 'none' && pid !== 'unknown') els.detectedChip.classList.add(pid);
+    els.detectedLabel.textContent = pid === 'none' ? 'Ready for URL' : pname;
+  }
+
+  function updateAvailabilityBadges(availMap) {
+    els.resCards.forEach((card) => {
+      const res = card.dataset.res;
+      const label = card.querySelector('[data-avail]');
+      if (!availMap) {
+        card.classList.remove('unavailable');
+        if (label) label.textContent = '';
+        return;
+      }
+      const isAvail = Boolean(availMap[res]);
+      card.classList.toggle('unavailable', !isAvail);
+      if (label) label.textContent = isAvail ? 'Available' : 'Auto-fallback';
     });
-    const data = await res.json();
-    if (!data || !data.ok) {
-      showError((data && data.error) || 'Could not extract video formats from this URL.');
+  }
+
+  function formatMaxResLabel(maxHeight) {
+    if (!maxHeight) return 'Best Quality';
+    if (maxHeight >= 3800) return 'Up to 8K UHD';
+    if (maxHeight >= 1900) return 'Up to 4K UHD';
+    if (maxHeight >= 1300) return 'Up to 2K QHD';
+    if (maxHeight >= 950) return 'Up to 1080p';
+    if (maxHeight >= 650) return 'Up to 720p';
+    return `Up to ${maxHeight}p`;
+  }
+
+  async function inspectCurrentUrl(url) {
+    const clean = (url || '').trim();
+    if (!clean) {
+      state.meta = null;
+      els.previewBox.classList.add('hidden');
+      els.previewLoading.classList.add('hidden');
+      updateAvailabilityBadges(null);
+      showAlert('');
+      return null;
+    }
+
+    const seq = ++state.inspectSeq;
+    showAlert('');
+    els.previewBox.classList.add('hidden');
+    els.previewLoading.classList.remove('hidden');
+
+    try {
+      const r = await fetch('/api/prism', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: clean }),
+      });
+      const data = await r.json();
+      if (seq !== state.inspectSeq) return null;
+      els.previewLoading.classList.add('hidden');
+
+      if (!data || !data.ok) {
+        state.meta = null;
+        updateAvailabilityBadges(null);
+        showAlert((data && data.error) || 'Could not extract video details.');
+        return null;
+      }
+
+      state.meta = data;
+      updatePlatformHighlight(data.platform);
+      updateAvailabilityBadges(data.available_resolutions);
+      els.previewThumb.src = data.thumbnail || '/icons/prism-app-192.png';
+      els.previewDuration.textContent = data.duration_text || '--:--';
+      els.previewPlatform.textContent = (data.platform && data.platform.name) || 'Video';
+      els.previewMaxRes.textContent = formatMaxResLabel(data.max_height);
+      els.previewTitle.textContent = data.title || 'Untitled Video';
+      els.previewAuthor.textContent = data.uploader || '';
+      els.previewBox.classList.remove('hidden');
+      return data;
+    } catch {
+      if (seq !== state.inspectSeq) return null;
+      els.previewLoading.classList.add('hidden');
+      showAlert('Network error while checking video details.');
+      return null;
+    }
+  }
+
+  function handleUrlChange(immediate = false) {
+    const val = els.urlInput.value.trim();
+    els.btnClearUrl.classList.toggle('hidden', !val);
+    updatePlatformHighlight(detectClientPlatform(val));
+    clearTimeout(state.debounceTimer);
+    if (!val) {
+      inspectCurrentUrl('');
+      return;
+    }
+    if (immediate) inspectCurrentUrl(val);
+    else state.debounceTimer = setTimeout(() => inspectCurrentUrl(val), 550);
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function sanitizeFilename(title, ext) {
+    const clean = String(title || 'prism-video').replace(/[^a-zA-Z0-9._-]+/g, '_').slice(0, 56).replace(/^_+|_+$/g, '');
+    return (clean || 'prism-video') + '.' + (ext || 'mp4');
+  }
+
+  function triggerDownload(url, filename) {
+    if (!url) return;
+    if (window.PrismNative && typeof window.PrismNative.downloadFile === 'function') {
+      window.PrismNative.downloadFile(url, filename);
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  function renderTasks() {
+    els.queueCount.textContent = String(state.tasks.length);
+    if (state.tasks.length === 0) {
+      els.queueList.innerHTML = '';
+      els.queueList.appendChild(els.emptyState);
+      els.emptyState.classList.remove('hidden');
+      return;
+    }
+    els.emptyState.classList.add('hidden');
+    els.queueList.innerHTML = state.tasks.map((t) => {
+      const thumbHtml = t.thumbnail ? `<img src="${escapeHtml(t.thumbnail)}" alt="">` : `<span>${escapeHtml((t.platform || 'V').slice(0, 2).toUpperCase())}</span>`;
+      const extraBtns = [];
+      if (t.companionAudioUrl) {
+        extraBtns.push(`<button type="button" class="task-btn sec" data-dl="${escapeHtml(t.companionAudioUrl)}" data-fn="${escapeHtml(sanitizeFilename(t.title, t.companionAudioExt || 'm4a'))}">+ Audio</button>`);
+      }
+      if (t.muxedUrl && t.muxedUrl !== t.fileUrl) {
+        extraBtns.push(`<button type="button" class="task-btn sec" data-dl="${escapeHtml(t.muxedUrl)}" data-fn="${escapeHtml(sanitizeFilename(t.title + '_muxed', 'mp4'))}">Muxed 360p</button>`);
+      }
+      return `
+        <div class="task-item">
+          <div class="task-thumb">${thumbHtml}</div>
+          <div class="task-body">
+            <div class="task-top">
+              <div class="task-title">${escapeHtml(t.title)}</div>
+              <div class="task-chips">
+                <span class="task-chip">${escapeHtml(t.platform || 'Video')}</span>
+                <span class="task-chip task-chip-res">${escapeHtml(t.badge || t.resolution)}</span>
+              </div>
+            </div>
+            <div class="task-progress-track"><div class="task-progress-fill completed" style="width:100%"></div></div>
+            <div class="task-stats">
+              <span>${escapeHtml(t.stageText)}</span>
+              <div class="task-metrics">${t.size ? `<span>${escapeHtml(t.size)}</span>` : ''}</div>
+            </div>
+          </div>
+          <div class="task-actions">
+            <button type="button" class="task-btn" data-dl="${escapeHtml(t.fileUrl)}" data-fn="${escapeHtml(t.filename)}">⬇ Save File</button>
+            ${extraBtns.join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  els.resCards.forEach((c) => c.addEventListener('click', () => setResolution(c.dataset.res)));
+  els.urlInput.addEventListener('input', () => handleUrlChange(false));
+  els.urlInput.addEventListener('paste', () => setTimeout(() => handleUrlChange(true), 20));
+  els.urlInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') els.btnDownload.click(); });
+
+  els.btnClearUrl.addEventListener('click', () => {
+    els.urlInput.value = '';
+    handleUrlChange(true);
+    els.urlInput.focus();
+  });
+
+  els.btnPaste.addEventListener('click', async () => {
+    try {
+      const txt = await navigator.clipboard.readText();
+      if (txt) {
+        els.urlInput.value = txt.trim();
+        handleUrlChange(true);
+      } else {
+        showAlert('Clipboard is empty.');
+      }
+    } catch {
+      showAlert('Tap the link box above and paste manually.');
+    }
+  });
+
+  els.btnDownload.addEventListener('click', async () => {
+    const url = els.urlInput.value.trim();
+    if (!url) {
+      showAlert('Please paste a YouTube, Facebook, TikTok, or Instagram link first.');
+      els.urlInput.focus();
       return;
     }
 
-    document.getElementById('pThumb').src = data.thumbnail || '/icons/prism-app-192.png';
-    document.getElementById('pTitle').textContent = data.title || 'Video';
-    document.getElementById('pMeta').textContent = `${data.platform?.name || 'Video'} · ${data.uploader || ''} · ${data.duration_text || '--:--'}`;
-    if (data.note) {
-      pNote.textContent = data.note;
-      pNote.style.display = 'block';
-    } else {
-      pNote.style.display = 'none';
+    let info = state.meta && state.meta.url === url ? state.meta : null;
+    if (!info) {
+      els.btnDownload.disabled = true;
+      info = await inspectCurrentUrl(url);
+      els.btnDownload.disabled = false;
+    }
+    if (!info) return;
+
+    const rmap = info.resolution_map || {};
+    const chosen = rmap[state.resolution] || (info.downloads && info.downloads[0]) || info.muxed_fallback;
+    if (!chosen || !chosen.url) {
+      showAlert('No direct download stream found for this quality.');
+      return;
     }
 
-    dlList.innerHTML = '';
-    (data.downloads || []).forEach(opt => {
-      const row = document.createElement('div');
-      row.className = 'dl-item';
-      const info = document.createElement('div');
-      info.className = 'dl-info';
-      const b = document.createElement('b');
-      b.textContent = opt.label;
-      const sp = document.createElement('span');
-      sp.textContent = opt.size ? `${opt.badge} · ${opt.size}` : opt.badge;
-      info.append(b, sp);
+    const fname = sanitizeFilename(info.title, chosen.ext || 'mp4');
+    const stageText = chosen.muxed
+      ? `Saved (${chosen.badge} · Audio+Video)`
+      : `Saved Video Stream (${chosen.badge} — tap + Audio if separate track needed)`;
 
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'dl-act';
-      btn.textContent = '⬇ Download';
-      btn.addEventListener('click', () => triggerDownload(opt.url, sanitizeFilename(data.title, opt.ext)));
+    const task = {
+      id: Date.now().toString(36),
+      title: info.title || 'Video',
+      platform: (info.platform && info.platform.name) || 'Video',
+      thumbnail: info.thumbnail || '',
+      resolution: state.resolution,
+      badge: chosen.badge || RES_DISPLAY[state.resolution] || state.resolution,
+      size: chosen.size || '',
+      stageText,
+      fileUrl: chosen.url,
+      filename: fname,
+      companionAudioUrl: chosen.companionAudioUrl || '',
+      companionAudioExt: chosen.companionAudioExt || 'm4a',
+      muxedUrl: (info.muxed_fallback && info.muxed_fallback.url) || '',
+    };
 
-      row.append(info, btn);
-      dlList.appendChild(row);
-    });
+    state.tasks.unshift(task);
+    saveTasks();
+    renderTasks();
+    triggerDownload(chosen.url, fname);
+  });
 
-    previewBox.classList.add('show');
-  } catch (err) {
-    showError('Network error while checking video link. Please try again.');
-  } finally {
-    fetchBtn.disabled = false;
-    fetchBtn.textContent = '⚡ Fetch Video & Download Options';
-  }
-}
+  els.queueList.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-dl]');
+    if (!btn) return;
+    triggerDownload(btn.dataset.dl, btn.dataset.fn);
+  });
 
-fetchBtn.addEventListener('click', fetchVideo);
-urlInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') fetchVideo(); });
+  els.btnClearHistory.addEventListener('click', () => {
+    state.tasks = [];
+    saveTasks();
+    renderTasks();
+  });
+
+  setResolution('1080p');
+  renderTasks();
+})();
 </script>
 </body>
 </html>
