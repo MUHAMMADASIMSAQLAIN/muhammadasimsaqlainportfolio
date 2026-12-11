@@ -1,6 +1,12 @@
+<div align="center">
+  <a href="https://muhammadasimsaqlainportfolio-pbae.vercel.app/">
+    <img src="./assets/github-banner.png" alt="Muhammad Asim Saqlain — AI Full-Stack Developer & Agentic AI Engineer" width="100%" />
+  </a>
+</div>
+
 # Muhammad Asim Saqlain — Full-Stack AI Portfolio
 
-Live Portfolio: **[muhammadasimsaqlain-portfolio.vercel.app](https://muhammadasimsaqlain-portfolio.vercel.app/)**
+Live Portfolio: **[muhammadasimsaqlainportfolio-pbae.vercel.app](https://muhammadasimsaqlainportfolio-pbae.vercel.app/)**
 
 Static two-page portfolio with cloud-backed Admin CMS:
 - **Full-Stack AI & Data Science Engineering** (`/`)
