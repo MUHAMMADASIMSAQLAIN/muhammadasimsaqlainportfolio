@@ -2,21 +2,22 @@
   "profile": {
     "name": "Muhammad Asim Saqlain",
     "short": "Asim Saqlain",
-    "title": "Full-Stack Agentic AI & Automation Engineer",
+    "title": "AI Full-Stack Developer & Agentic AI Engineer",
     "badge": "Muhammad Asim Saqlain · Rawalpindi, Pakistan",
     "headline": "Building <span class=\"gold\">Intelligent AI</span> Solutions &amp; Modern Web Experiences",
-    "heroText": "Full-Stack Agentic AI & Automation Engineer. I build AI agents, RAG assistants, n8n automation and FastAPI / Node.js backends, and ship them to live deployment.",
+    "heroText": "AI Full-Stack Developer & Agentic AI Engineer. I build custom AI agents, RAG pipelines, n8n workflow automations, and production FastAPI / Next.js / React apps.",
     "location": "Rawalpindi, Punjab, Pakistan",
     "email": "asimsaqlain85@gmail.com",
     "github": "https://github.com/MUHAMMADASIMSAQLAIN",
-    "linkedin": "https://www.linkedin.com/in/muhammad-asim-saqlain-8ab182317",
+    "linkedin": "https://www.linkedin.com/in/muhammad-asim-saqlain",
     "upwork": "https://www.upwork.com/freelancers/~019b7c3041d768074e",
     "formEndpoint": "https://formsubmit.co/ajax/asimsaqlain85@gmail.com",
-    "n8nWebhook": ""
+    "n8nWebhook": "",
+    "fiverr": "https://www.fiverr.com/asimsaqlain85"
   },
   "about": {
     "heading": "Building solutions with <span class=\"gold\">code &amp; intelligence</span>",
-    "text1": "I'm a full-stack engineer who builds AI agents and automation end to end: Python and Node.js backends, REST APIs, databases, and the agent and workflow layer on top. I hold a BS in Computer Science (Artificial Intelligence) from PMAS Arid Agriculture University, Rawalpindi (2026), and my final-year project, a multi-agent e-commerce platform, was graded 'A' for deployment.",
+    "text1": "I'm an AI Full-Stack Developer who builds autonomous AI agents, RAG systems, and workflow automations end to end—combining Python (FastAPI, Flask), Node.js, React/Next.js/TypeScript, and PostgreSQL/MongoDB backends with LangChain, MCP, and n8n. I hold a BS in Computer Science (Artificial Intelligence) from PMAS-Arid Agriculture University, Rawalpindi (2026), and my final-year project, the BlueWave AI multi-agent e-commerce platform, was graded 'A' for deployment.",
     "text2": "My approach is practical. I start from a real business workflow, ship a working version, and document what is finished and what still needs production setup.",
     "values": [
       "AI-driven problem solving",
@@ -26,7 +27,7 @@
   },
   "stats": [
     {
-      "value": "6",
+      "value": "7",
       "label": "Certificates"
     },
     {
@@ -41,11 +42,11 @@
   "skills": [
     {
       "title": "Agentic AI",
-      "text": "AI agents, tool calling, MCP, LangChain, AutoGen, RAG, vector embeddings, OpenAI and Gemini APIs, prompt engineering, Pydantic validation."
+      "text": "AI agents, tool calling, MCP, LangChain, AutoGen, RAG, vector embeddings, OpenAI, Google Gemini & Claude APIs, prompt engineering, Pydantic validation."
     },
     {
       "title": "Automation",
-      "text": "n8n, Zapier, webhooks, ETL pipelines, JSON parsing, data validation, Airtable, Google Sheets, ElevenLabs voice APIs."
+      "text": "n8n, Zapier, Make, webhooks, ETL pipelines, JSON parsing, data validation, Airtable, Google Sheets, ElevenLabs voice APIs."
     },
     {
       "title": "Backend",
@@ -53,15 +54,15 @@
     },
     {
       "title": "Frontend & Mobile",
-      "text": "JavaScript, TypeScript, HTML5, CSS3, Shopify (Liquid), Kotlin, Jetpack Compose, Figma."
+      "text": "React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML5, CSS3, Shopify (Liquid), Kotlin, Jetpack Compose, Room DB, Figma."
     },
     {
       "title": "Databases & Cloud",
-      "text": "MongoDB Atlas, PostgreSQL, Supabase (pgvector), Pinecone, Firebase, Vercel, AWS fundamentals (EC2, S3, Lambda, IAM)."
+      "text": "PostgreSQL, Supabase (pgvector), MongoDB Atlas, Pinecone, Firebase, Vercel, AWS fundamentals (EC2, S3, Lambda, IAM)."
     },
     {
       "title": "ML & Computer Vision",
-      "text": "YOLOv8, OpenCV, TensorFlow, PyTorch, Scikit-learn, Pandas."
+      "text": "YOLO (YOLOv8 / YOLO26), OpenCV, PyTorch, TensorFlow, Scikit-learn, Pandas."
     },
     {
       "title": "Dev Tools",
@@ -100,27 +101,8 @@
   ],
   "projects": [
     {
-      "name": "Dental Clinic Management System",
-      "status": "Live (checked 23 Oct 2026) · Full-Stack Web Application",
-      "desc": "A web-based dental clinic management system featuring an admin dashboard, specialist and service management, clinic settings, image uploads and an FAQ chatbot. The live demo presents a sample clinic site with services, dentists, a step-by-step appointment booking flow and a clinic assistant chat.",
-      "tags": [
-        "JavaScript",
-        "Node.js",
-        "Express.js",
-        "MongoDB Atlas",
-        "HTML",
-        "CSS",
-        "GitHub",
-        "Vercel"
-      ],
-      "live": "https://dentalclinicsystem-lemon.vercel.app",
-      "code": "https://github.com/MUHAMMADASIMSAQLAIN/dentalclinicsystem",
-      "img": "/assets/proj-0.webp",
-      "featured": true
-    },
-    {
       "name": "Muntaha Home Kitchen",
-      "status": "Live (checked 16 Oct 2026)",
+      "status": "Live Production App · FastAPI, Gemini AI & n8n",
       "desc": "Full-stack homemade-food ordering and delivery web application serving Islamabad and Rawalpindi. Includes an interactive customer storefront, daily specials, monthly meal packages, cart checkout and real-time order tracking. Behind it: a staff admin dashboard, a live rider/delivery portal, payment submission proofs (Easypaisa, UPaisa, COD) and a Google Gemini AI voice/chat concierge for automated menu recommendations.",
       "tags": [
         "Python",
@@ -138,25 +120,27 @@
       "featured": true
     },
     {
-      "name": "ASIM SAQLAIN Fragrances — Luxury Perfume Brand Website",
-      "status": "Live (checked 16 Oct 2026) · Brand website / product showcase",
-      "desc": "A premium fragrance brand website built around the concept “Fragrance After Dark”. It presents the collection through cinematic visuals, refined typography and a dark-and-gold aesthetic, with a dedicated MIDNIGHT OUD product presentation, a fragrance collection showcase, scent storytelling and a responsive layout. It works as a digital storefront and brand experience focused on product imagery, atmosphere and luxury positioning.",
+      "name": "Dental Clinic Management System",
+      "status": "Live Demo · Full-Stack Web App & AI FAQ Assistant",
+      "desc": "A web-based dental clinic management system featuring an admin dashboard, specialist and service management, clinic settings, image uploads and an FAQ chatbot. The live demo presents a sample clinic site with services, dentists, a step-by-step appointment booking flow and a clinic assistant chat.",
       "tags": [
-        "Luxury Branding",
-        "Product Showcase",
-        "Responsive Design",
-        "UI/UX Design",
-        "HTML5 / CSS3 / JavaScript",
+        "JavaScript",
+        "Node.js",
+        "Express.js",
+        "MongoDB Atlas",
+        "HTML",
+        "CSS",
+        "GitHub",
         "Vercel"
       ],
-      "live": "https://asim-saqlain-perfume.vercel.app",
-      "code": "",
-      "img": "/assets/proj-2.webp",
+      "live": "https://dentalclinicsystem-lemon.vercel.app",
+      "code": "https://github.com/MUHAMMADASIMSAQLAIN/dentalclinicsystem",
+      "img": "/assets/proj-0.webp",
       "featured": true
     },
     {
-      "name": "MONACO RESTAURANT",
-      "status": "Premium Restaurant Website & AI-Ready Reservation Automation",
+      "name": "Monaco Restaurant — Dining & Reservation Automation",
+      "status": "Live Demo · React, TypeScript & Zapier Automation",
       "desc": "Designed and developed MONACO RESTAURANT, a premium restaurant website featuring an elegant forest-green and gold visual identity, responsive layouts, signature dishes, categorized menus, a shopping cart, and an online reservation experience. The project integrates reservation handling with Zapier automation to streamline booking requests, Google Sheets record management, customer email notifications, and restaurant-side alerts. Built with a modern frontend and a secure backend webhook workflow, with a focus on user experience, automation, and professional presentation.",
       "tags": [
         "Full-Stack Development",
@@ -175,7 +159,7 @@
         "UI/UX"
       ],
       "live": "https://monaco-fine-dining.vercel.app/",
-      "code": "",
+      "code": "https://github.com/MUHAMMADASIMSAQLAIN/monaco-restaurant",
       "img": "/assets/proj-3.webp",
       "featured": true
     },
@@ -196,6 +180,23 @@
       "live": "https://asimsaqlain.store/",
       "code": "",
       "img": "/assets/proj-4.webp",
+      "featured": true
+    },
+    {
+      "name": "ASIM SAQLAIN Fragrances — Luxury Perfume Brand Website",
+      "status": "Live Storefront · Luxury Brand & Product Showcase",
+      "desc": "A premium fragrance brand website built around the concept “Fragrance After Dark”. It presents the collection through cinematic visuals, refined typography and a dark-and-gold aesthetic, with a dedicated MIDNIGHT OUD product presentation, a fragrance collection showcase, scent storytelling and a responsive layout. It works as a digital storefront and brand experience focused on product imagery, atmosphere and luxury positioning.",
+      "tags": [
+        "Luxury Branding",
+        "Product Showcase",
+        "Responsive Design",
+        "UI/UX Design",
+        "HTML5 / CSS3 / JavaScript",
+        "Vercel"
+      ],
+      "live": "https://asim-saqlain-perfume.vercel.app",
+      "code": "",
+      "img": "/assets/proj-2.webp",
       "featured": true
     },
     {
@@ -221,8 +222,18 @@
   "timeline": [
     {
       "date": "Jan 2024 – present",
-      "title": "AI and Full-Stack Developer (Freelance)",
-      "text": "Self-employed. Builds AI agents and RAG pipelines with LangChain, Supabase pgvector and MCP tool calling. Develops FastAPI and Node.js backends and containerizes services with Docker. Integrates OpenAI and Gemini APIs for classification, structured data extraction and conversational agents. Designs n8n workflows connecting webhooks, REST APIs, LLMs and databases, and delivers web applications to live deployment."
+      "title": "AI & Full-Stack Developer (Freelance / Independent Consultant)",
+      "text": "Self-employed. Builds production AI agents, MCP tool-calling pipelines, and RAG assistants with LangChain, OpenAI, Google Gemini, Claude, and Supabase pgvector. Develops React/Next.js/TypeScript frontends and Dockerized FastAPI/Node.js backends, designs n8n/Zapier/Make automations, and delivers live web and Android applications."
+    },
+    {
+      "date": "Dec 2025 – 2026",
+      "title": "BlueWave AI E-Commerce Platform (Final Year Project — Grade 'A')",
+      "text": "Designed and deployed a full-stack multi-agent e-commerce platform using FastAPI, Docker, MongoDB Atlas, n8n, Google Gemini API, ElevenLabs voice synthesis, and JWT/RBAC authentication."
+    },
+    {
+      "date": "2025 – 2026",
+      "title": "Agentic RAG & Urban Traffic Vision Systems (YOLO26)",
+      "text": "Engineered namespace-isolated RAG pipelines with LangChain, Supabase pgvector, Pinecone, and MCP tool calling, alongside multi-class YOLO26 vehicle detection and dataset pipelines."
     },
     {
       "date": "Graduated 2026",
@@ -271,8 +282,8 @@
     "cv": "file"
   },
   "seo": {
-    "title": "Muhammad Asim Saqlain — Full-Stack AI & Data Science Engineering",
-    "desc": "Muhammad Asim Saqlain, Rawalpindi: agentic AI, RAG, workflow automation and full-stack development with Python, FastAPI and Node.js."
+    "title": "Muhammad Asim Saqlain — AI Full-Stack Developer & Agentic AI Engineer",
+    "desc": "Muhammad Asim Saqlain, Rawalpindi: AI Full-Stack Developer & Agentic AI Engineer building custom AI agents, RAG pipelines, n8n automations, and production FastAPI, Next.js & React applications."
   },
   "studioWorks": [
     {
@@ -424,5 +435,5 @@
     "salt": "be1a4ac521f9de431ffb4c6f92578792",
     "hash": "c81f24512ccb7541b610ea8822bb66166239855019ab4bf1ae0ca493925fe7e0"
   },
-  "buildVersion": "2026-12-09T05:06:00Z"
+  "buildVersion": "2026-12-11T09:20:00Z"
 }
