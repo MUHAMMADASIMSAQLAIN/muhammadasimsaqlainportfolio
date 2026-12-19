@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asim-portfolio-app-v19';
+const CACHE_NAME = 'asim-portfolio-app-v20';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -86,8 +86,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Never cache binary downloads in SW so installers stay current
-  if (url.pathname.startsWith('/downloads/')) return;
+  // Never cache binary downloads or CV PDFs in SW so updates stay current
+  if (url.pathname.startsWith('/downloads/') || url.pathname.endsWith('.pdf')) return;
 
   // Cache-first for /assets/*, /icons/*, and static files
   event.respondWith(

@@ -30,6 +30,15 @@
       ]
     },
     {
+      "source": "/Muhammad_Asim_Saqlain_CV.pdf",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/portfolio-data.json",
       "headers": [
         {
