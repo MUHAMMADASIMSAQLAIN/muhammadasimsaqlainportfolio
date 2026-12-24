@@ -17,7 +17,7 @@
   },
   "about": {
     "heading": "Building solutions with <span class=\"gold\">code &amp; intelligence</span>",
-    "text1": "I'm an AI Full-Stack Developer who builds autonomous AI agents, RAG systems, and workflow automations end to end—combining Python (FastAPI, Flask), Node.js, React/Next.js/TypeScript, and PostgreSQL/MongoDB backends with LangChain, MCP, and n8n. I hold a BS in Computer Science (Artificial Intelligence) from PMAS-Arid Agriculture University, Rawalpindi (2026), and my final-year project, the BlueWave AI multi-agent e-commerce platform, was graded 'A' for deployment.",
+    "text1": "I'm an AI Full-Stack Developer who builds autonomous AI agents, RAG systems, and workflow automations end to end—combining Python (FastAPI, Flask), Node.js, React/Next.js/TypeScript, and PostgreSQL/MongoDB backends with LangChain, MCP, and n8n. I hold a BS in Computer Science (Artificial Intelligence) from PMAS-Arid Agriculture University, Rawalpindi (June 2026), and my final-year project, the BlueWave AI multi-agent e-commerce platform, was graded 'A' for deployment.",
     "text2": "My approach is practical. I start from a real business workflow, ship a working version, and document what is finished and what still needs production setup.",
     "values": [
       "AI-driven problem solving",
@@ -36,7 +36,7 @@
     },
     {
       "value": "BS CS",
-      "label": "UIIT, 2021–2026"
+      "label": "UIIT, June 2026"
     }
   ],
   "skills": [
@@ -236,7 +236,7 @@
       "text": "Engineered namespace-isolated RAG pipelines with LangChain, Supabase pgvector, Pinecone, and MCP tool calling, alongside multi-class YOLO26 vehicle detection and dataset pipelines."
     },
     {
-      "date": "Graduated 2026",
+      "date": "June 2026",
       "title": "BS Computer Science (Artificial Intelligence)",
       "text": "PMAS Arid Agriculture University, Rawalpindi (UIIT). Coursework: AI, machine learning, deep learning, computer vision, software engineering, database systems, algorithms."
     },
