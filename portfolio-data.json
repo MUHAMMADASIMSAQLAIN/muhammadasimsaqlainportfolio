@@ -31,7 +31,7 @@
       "label": "Certificates"
     },
     {
-      "value": "6",
+      "value": "7",
       "label": "Featured projects"
     },
     {
@@ -117,6 +117,53 @@
       "live": "https://muntaha-foods.vercel.app",
       "code": "",
       "img": "/assets/proj-1.webp",
+      "featured": true
+    },
+    {
+      "name": "ClientFlow CRM — Customer Relationship Management",
+      "status": "Live Web App · React 19, TanStack Start & Base44",
+      "desc": "Modern, database-connected SaaS CRM web application built for managing client contacts, tracking leads, scheduling follow-ups, moving deals through a 3-column drag-and-drop Kanban sales pipeline, and monitoring live analytics. Features 5 interactive clickable dashboard KPI cards, paginated contact CRUD with search/status filters and slide-over detail drawer, Overdue/Today/Upcoming follow-up workflows, Recharts donut & bar visualizations, live conversion-rate calculation, and authenticated Row-Level Security (RLS).",
+      "tags": [
+        "React 19",
+        "TanStack Start",
+        "TanStack Query",
+        "Tailwind CSS",
+        "Recharts",
+        "@hello-pangea/dnd",
+        "Base44",
+        "RLS Auth",
+        "SaaS CRM"
+      ],
+      "live": "https://elastic-client-flow-crm.base44.app",
+      "code": "https://github.com/MUHAMMADASIMSAQLAIN/clientflow-crm",
+      "img": "/assets/proj-6.webp",
+      "screenshots": [
+        {
+          "src": "/assets/clientflow/dashboard.webp",
+          "label": "Dashboard",
+          "caption": "Executive CRM dashboard with 5 clickable KPI cards, pipeline snapshot bars, and follow-ups needing attention."
+        },
+        {
+          "src": "/assets/clientflow/contacts.webp",
+          "label": "Contacts",
+          "caption": "Paginated contact table with live search, status filter pills, sorting, inline edit/delete, and detail drawer."
+        },
+        {
+          "src": "/assets/clientflow/follow-ups.webp",
+          "label": "Follow-ups",
+          "caption": "Overdue, Today, Upcoming, and Completed follow-up tracking with reschedule and mark-complete actions."
+        },
+        {
+          "src": "/assets/clientflow/pipeline.webp",
+          "label": "Pipeline",
+          "caption": "3-column drag-and-drop Kanban Sales Pipeline synchronized across Leads, Contacted, and Customers."
+        },
+        {
+          "src": "/assets/clientflow/analytics.webp",
+          "label": "Analytics",
+          "caption": "Live Recharts status donut chart, follow-up status bar chart, and lead-to-customer conversion rate."
+        }
+      ],
       "featured": true
     },
     {
@@ -435,5 +482,5 @@
     "salt": "be1a4ac521f9de431ffb4c6f92578792",
     "hash": "c81f24512ccb7541b610ea8822bb66166239855019ab4bf1ae0ca493925fe7e0"
   },
-  "buildVersion": "2026-12-19T21:38:00Z"
+  "buildVersion": "2026-12-27T23:35:00Z"
 }
