@@ -207,8 +207,55 @@
       ],
       "live": "https://monaco-fine-dining.vercel.app/",
       "code": "https://github.com/MUHAMMADASIMSAQLAIN/monaco-restaurant",
-      "img": "/assets/proj-3.webp",
-      "featured": true
+      "img": "/assets/proj-3-v2.webp",
+      "featured": true,
+      "screenshots": [
+        {
+          "src": "/assets/monaco/hero.webp",
+          "label": "Hero",
+          "caption": "Forest-green and champagne-gold fine-dining hero experience with editorial typography and quick booking CTAs."
+        },
+        {
+          "src": "/assets/monaco/story.webp",
+          "label": "Our Story",
+          "caption": "Brand heritage section highlighting master technique, artisan sourcing, and warm hospitality."
+        },
+        {
+          "src": "/assets/monaco/menu.webp",
+          "label": "Menu",
+          "caption": "Split category selector across Pasta, Steak, Pizza, Dessert, Drinks, and Salads with one-click cart controls."
+        },
+        {
+          "src": "/assets/monaco/cart.webp",
+          "label": "Cart",
+          "caption": "Slide-out dining selection drawer with live quantity updates, subtotal, 8% dining tax, and Proceed to Reservation."
+        },
+        {
+          "src": "/assets/monaco/gallery.webp",
+          "label": "Gallery",
+          "caption": "Filterable visual gallery showcasing interior, culinary craft, fine dining, cellar, and ambience."
+        },
+        {
+          "src": "/assets/monaco/reservation.webp",
+          "label": "Booking",
+          "caption": "Smart reservation form detecting peak-hour demand (19:00 full) with one-click suggestion to switch to 19:30."
+        },
+        {
+          "src": "/assets/monaco/confirmation.webp",
+          "label": "Confirmed",
+          "caption": "Booking confirmation with unique reference ID (MON-YYYYMMDD-XXXX), auto-adjusted slot notice, and Google Calendar button."
+        },
+        {
+          "src": "/assets/monaco/calendar.webp",
+          "label": "Calendar",
+          "caption": "Pre-filled Google Calendar reservation event containing booking ID, guest count, venue address, and occasion."
+        },
+        {
+          "src": "/assets/monaco/zapier.webp",
+          "label": "Zapier",
+          "caption": "Published 3-step Zapier workflow: Catch Hook → Google Sheets (Bookings) → Gmail Confirmation Email."
+        }
+      ]
     },
     {
       "name": "ASIM SAQLAIN — Executive Lifestyle & Gourmet Reserve (Shopify Store)",
@@ -482,5 +529,5 @@
     "salt": "be1a4ac521f9de431ffb4c6f92578792",
     "hash": "c81f24512ccb7541b610ea8822bb66166239855019ab4bf1ae0ca493925fe7e0"
   },
-  "buildVersion": "2026-12-27T23:35:00Z"
+  "buildVersion": "2026-12-28T15:30:00Z"
 }
