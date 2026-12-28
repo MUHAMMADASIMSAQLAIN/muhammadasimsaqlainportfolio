@@ -273,8 +273,45 @@
       ],
       "live": "https://asimsaqlain.store/",
       "code": "",
-      "img": "/assets/proj-4.webp",
-      "featured": true
+      "img": "/assets/proj-4-v2.webp",
+      "featured": true,
+      "screenshots": [
+        {
+          "src": "/assets/shopify/hero.webp",
+          "label": "Hero",
+          "caption": "Obsidian-black & brushed-gold crest hero banner with 6 circular collection portals."
+        },
+        {
+          "src": "/assets/shopify/collections.webp",
+          "label": "Collection",
+          "caption": "Signature Collection Extrait De Parfum showcase with PKR sale pricing."
+        },
+        {
+          "src": "/assets/shopify/search.webp",
+          "label": "Search",
+          "caption": "Live predictive search modal returning fragrance suggestions and product previews."
+        },
+        {
+          "src": "/assets/shopify/product.webp",
+          "label": "Product",
+          "caption": "Ruby Oud product detail page with quantity controls, Add to Cart & Buy it Now."
+        },
+        {
+          "src": "/assets/shopify/cart.webp",
+          "label": "Cart",
+          "caption": "Slide-out cart drawer with live PKR subtotal, discount code toggle & checkout."
+        },
+        {
+          "src": "/assets/shopify/footer.webp",
+          "label": "Footer",
+          "caption": "Seamless edge-to-edge dark footer with newsletter signup, Download App CTA, policies & WhatsApp support."
+        },
+        {
+          "src": "/assets/shopify/footer-mobile.webp",
+          "label": "Mobile",
+          "caption": "Responsive mobile footer (390×844) with zero white gap and clean WhatsApp clearance."
+        }
+      ]
     },
     {
       "name": "ASIM SAQLAIN Fragrances — Luxury Perfume Brand Website",
@@ -529,5 +566,5 @@
     "salt": "be1a4ac521f9de431ffb4c6f92578792",
     "hash": "c81f24512ccb7541b610ea8822bb66166239855019ab4bf1ae0ca493925fe7e0"
   },
-  "buildVersion": "2026-12-28T15:30:00Z"
+  "buildVersion": "2026-12-28T16:05:00Z"
 }
