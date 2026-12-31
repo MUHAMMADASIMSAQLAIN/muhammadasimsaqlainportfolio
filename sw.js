@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asim-portfolio-app-v27';
+const CACHE_NAME = 'asim-portfolio-app-v28';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -13,6 +13,10 @@ const APP_SHELL = [
   '/assets/hero-fullbody.webp',
   '/assets/photo.webp',
   '/assets/logo.webp',
+  '/assets/cinema/char-01-spotlight.webp',
+  '/assets/cinema/char-02-ai-nodes.webp',
+  '/assets/cinema/char-03-systems.webp',
+  '/assets/cinema/char-04-finale.webp',
   '/assets/proj-0-v2.webp',
   '/assets/proj-2-v2.webp',
   '/assets/proj-5.webp',
