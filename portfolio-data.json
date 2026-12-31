@@ -167,23 +167,71 @@
       "featured": true
     },
     {
-      "name": "Dental Clinic Management System",
-      "status": "Live Demo · Full-Stack Web App & AI FAQ Assistant",
-      "desc": "A web-based dental clinic management system featuring an admin dashboard, specialist and service management, clinic settings, image uploads and an FAQ chatbot. The live demo presents a sample clinic site with services, dentists, a step-by-step appointment booking flow and a clinic assistant chat.",
+      "name": "SmileCraft Dental Studio — Luxury Clinic & Patient CRM",
+      "status": "Live Demo · Full-Stack Web App, Admin CRM & AI Concierge",
+      "desc": "Full-stack luxury dental clinic platform featuring a dark-obsidian and antique-gold scroll-driven cinematic hero, Signature Treatments showcase with transparent PKR pricing, interactive Before/After smile slider, specialist profiles, step-by-step appointment booking, and an AI FAQ Concierge. Behind it sits a secure Executive Admin & Integrated Patient CRM with 4 live Chart.js analytics charts, a 4-column Kanban pipeline, patient directory management, topic-tagged inquiries inbox, server-side multi-filters, and CSV export — seeded with 40+ realistic MongoDB records.",
       "tags": [
         "JavaScript",
         "Node.js",
         "Express.js",
         "MongoDB Atlas",
-        "HTML",
-        "CSS",
-        "GitHub",
+        "Chart.js",
+        "CRM Pipeline",
+        "AI Concierge",
+        "HTML / CSS",
         "Vercel"
       ],
       "live": "https://dentalclinicsystem-lemon.vercel.app",
       "code": "https://github.com/MUHAMMADASIMSAQLAIN/dentalclinicsystem",
-      "img": "/assets/proj-0.webp",
-      "featured": true
+      "img": "/assets/proj-0-v2.webp",
+      "featured": true,
+      "screenshots": [
+        {
+          "src": "/assets/smilecraft/hero.webp",
+          "label": "Hero",
+          "caption": "Dark-obsidian and antique-gold cinematic hero with scroll-driven studio storytelling and AI Concierge trigger."
+        },
+        {
+          "src": "/assets/smilecraft/treatments.webp",
+          "label": "Treatments",
+          "caption": "Signature Treatments collection featuring transparent PKR pricing, session duration, and instant booking links."
+        },
+        {
+          "src": "/assets/smilecraft/smile-slider.webp",
+          "label": "Before/After",
+          "caption": "Interactive visual smile preview slider comparing natural tone against studio brightening."
+        },
+        {
+          "src": "/assets/smilecraft/specialists.webp",
+          "label": "Specialists",
+          "caption": "Balanced 4-column specialist showcase with credentials, experience, and direct consultation booking."
+        },
+        {
+          "src": "/assets/smilecraft/admin-overview.webp",
+          "label": "Admin CRM",
+          "caption": "Executive Admin & CRM overview with live MongoDB sync, KPI cards, conversion metrics, and date/specialist/treatment filters."
+        },
+        {
+          "src": "/assets/smilecraft/admin-analytics.webp",
+          "label": "Analytics",
+          "caption": "Live Chart.js breakdowns of appointments by status, top treatments demand, client query topics, and upcoming follow-ups."
+        },
+        {
+          "src": "/assets/smilecraft/admin-kanban.webp",
+          "label": "Kanban",
+          "caption": "4-column CRM Pipeline (Pending, Confirmed, Completed, Cancelled) with live search, filters, and quick stage transitions."
+        },
+        {
+          "src": "/assets/smilecraft/admin-inquiries.webp",
+          "label": "Inquiries",
+          "caption": "Topic-tagged patient inquiry inbox with live search, status filter pills, and resolution workflow."
+        },
+        {
+          "src": "/assets/smilecraft/mobile.webp",
+          "label": "Mobile",
+          "caption": "Responsive 390×844 mobile cinematic hero experience with zero horizontal overflow."
+        }
+      ]
     },
     {
       "name": "Monaco Restaurant — Dining & Reservation Automation",
@@ -314,21 +362,60 @@
       ]
     },
     {
-      "name": "ASIM SAQLAIN Fragrances — Luxury Perfume Brand Website",
-      "status": "Live Storefront · Luxury Brand & Product Showcase",
-      "desc": "A premium fragrance brand website built around the concept “Fragrance After Dark”. It presents the collection through cinematic visuals, refined typography and a dark-and-gold aesthetic, with a dedicated MIDNIGHT OUD product presentation, a fragrance collection showcase, scent storytelling and a responsive layout. It works as a digital storefront and brand experience focused on product imagery, atmosphere and luxury positioning.",
+      "name": "ASIM SAQLAIN Fragrances — Luxury Perfume Flagship",
+      "status": "Live Storefront · Scroll-Driven Video & WhatsApp Checkout",
+      "desc": "Rebuilt luxury fragrance flagship around the concept “Fragrance After Dark” with a unified obsidian, burgundy, and antique-gold aesthetic. Features a smooth scroll-scrubbed hero ritual video with 5 clickable chapter dots, house promise strip, balanced 4-column Extrait de Parfum collection (30% concentration, PKR pricing), an interactive Scent Finder quiz (Mood × Occasion), product quick-view modal with Top/Heart/Base note breakdown, Midnight Oud spotlight, and a persistent localStorage shopping bag drawer with itemized WhatsApp checkout.",
       "tags": [
         "Luxury Branding",
-        "Product Showcase",
-        "Responsive Design",
+        "Scroll Video",
+        "Scent Finder",
+        "Shopping Bag",
+        "WhatsApp Checkout",
         "UI/UX Design",
-        "HTML5 / CSS3 / JavaScript",
+        "HTML5 / CSS3 / JS",
         "Vercel"
       ],
-      "live": "https://asim-saqlain-perfume.vercel.app",
-      "code": "",
-      "img": "/assets/proj-2.webp",
-      "featured": true
+      "live": "https://asim-saqlain-fragrances.vercel.app/",
+      "code": "https://github.com/MUHAMMADASIMSAQLAIN/asim-saqlain-fragrances",
+      "img": "/assets/proj-2-v2.webp",
+      "featured": true,
+      "screenshots": [
+        {
+          "src": "/assets/fragrances/hero.webp",
+          "label": "Hero",
+          "caption": "Obsidian-and-gold flagship hero with immediate above-the-fold typography, live Bag counter, and 5 chapter dots."
+        },
+        {
+          "src": "/assets/fragrances/hero-motion.webp",
+          "label": "Motion",
+          "caption": "Scroll-scrubbed ritual video frame unveiling the golden botanical spiral and chapter storytelling."
+        },
+        {
+          "src": "/assets/fragrances/collection.webp",
+          "label": "Collection",
+          "caption": "Balanced 4-column Extrait de Parfum showcase (Midnight Oud, Ruby Oud, Emerald Intense, Oceanic Edge) with PKR pricing."
+        },
+        {
+          "src": "/assets/fragrances/scent-finder.webp",
+          "label": "Scent Finder",
+          "caption": "Interactive Mood × Occasion quiz dynamically recommending the ideal signature fragrance."
+        },
+        {
+          "src": "/assets/fragrances/notes.webp",
+          "label": "Notes",
+          "caption": "Editorial Top, Heart, and Base note accord breakdown set over the dark botanical spiral backdrop."
+        },
+        {
+          "src": "/assets/fragrances/bag.webp",
+          "label": "Bag",
+          "caption": "Persistent localStorage Shopping Bag drawer with quantity controls, live PKR subtotal, and itemized WhatsApp order checkout."
+        },
+        {
+          "src": "/assets/fragrances/signature.webp",
+          "label": "Signature",
+          "caption": "Midnight Oud product spotlight with concentration specs, direct Add to Bag, and luxury brand footer."
+        }
+      ]
     },
     {
       "name": "Prism Video Downloader — 8K Media Studio",
@@ -566,5 +653,5 @@
     "salt": "be1a4ac521f9de431ffb4c6f92578792",
     "hash": "c81f24512ccb7541b610ea8822bb66166239855019ab4bf1ae0ca493925fe7e0"
   },
-  "buildVersion": "2026-12-28T16:05:00Z"
+  "buildVersion": "2026-12-31T20:15:00Z"
 }

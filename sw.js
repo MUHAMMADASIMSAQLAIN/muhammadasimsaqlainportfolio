@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asim-portfolio-app-v24';
+const CACHE_NAME = 'asim-portfolio-app-v25';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -12,6 +12,8 @@ const APP_SHELL = [
   '/prism.webmanifest',
   '/assets/photo.webp',
   '/assets/logo.webp',
+  '/assets/proj-0-v2.webp',
+  '/assets/proj-2-v2.webp',
   '/assets/proj-5.webp',
   '/assets/proj-6.webp',
   '/assets/proj-3-v2.webp',
