@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ASIM">
 <link rel="manifest" href="/manifest-v2.webmanifest">
-<link rel="apple-touch-icon" href="/icons/as-crest-apple-180.png">
-<link rel="icon" href="/icons/as-crest-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/asim-medallion-apple-180.png">
+<link rel="icon" href="/icons/asim-medallion-192.png" type="image/png">
 <style>
 :root{color-scheme:dark;--bg:#0b0b09;--card:#14140f;--card2:#1a1a13;--line:#2e2b1c;--gold:#e5a823;--gold2:#f3d58a;--text:#f5f1e4;--mute:#9a9887}
 *{box-sizing:border-box}
@@ -66,7 +66,7 @@ h1{margin:0;font-size:clamp(1.45rem,4vw,2rem);line-height:1.2}
 
   <div class="hero-card">
     <div class="app-head">
-      <img src="icons/as-crest-192.png" alt="ASIM Icon" class="app-icon">
+      <img src="icons/asim-medallion-192.png" alt="ASIM Icon" class="app-icon">
       <div>
         <h1>ASIM</h1>
         <p class="sub">Portfolio Viewer &amp; Mobile Remote Control Center</p>
@@ -213,8 +213,8 @@ document.getElementById('updateAppBtn').addEventListener('click', async () => {
       fetch('/?t=' + Date.now(), { cache: 'no-store' }),
       fetch('/portfolio-data.json?t=' + Date.now(), { cache: 'no-store' }),
       fetch('/manifest-v2.webmanifest?t=' + Date.now(), { cache: 'no-store' }),
-      fetch('/icons/as-crest-192.png', { cache: 'reload' }),
-      fetch('/icons/as-crest-maskable-512.png', { cache: 'reload' })
+      fetch('/icons/asim-medallion-192.png', { cache: 'reload' }),
+      fetch('/icons/asim-medallion-maskable-512.png', { cache: 'reload' })
     ]).catch(() => {});
     if (localStorage.getItem('portfolio_dirty') !== '1') {
       localStorage.removeItem('portfolio_state');

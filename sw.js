@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asim-portfolio-app-v34';
+const CACHE_NAME = 'asim-portfolio-app-v35';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -10,9 +10,7 @@ const APP_SHELL = [
   '/prism.html',
   '/manifest-v2.webmanifest',
   '/prism.webmanifest',
-  '/assets/hero-fullbody.webp',
   '/assets/photo.webp',
-  '/assets/as-crest.webp',
   '/assets/logo.webp',
   '/assets/proj-0-v2.webp',
   '/assets/proj-2-v2.webp',
@@ -20,14 +18,13 @@ const APP_SHELL = [
   '/assets/proj-6.webp',
   '/assets/proj-3-v2.webp',
   '/assets/proj-4-v2.webp',
-  '/icons/as-crest-transparent.png',
+  '/icons/logo-transparent.png?v=2',
   '/icons/prism-app-192.png',
   '/icons/prism-app-512.png',
-  '/icons/as-crest-192.png',
-  '/icons/as-crest-512.png',
-  '/icons/as-crest-maskable-512.png',
-  '/icons/as-crest-apple-180.png',
-  '/favicon.ico'
+  '/icons/asim-medallion-192.png',
+  '/icons/asim-medallion-512.png',
+  '/icons/asim-medallion-maskable-512.png',
+  '/icons/asim-medallion-apple-180.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -72,7 +69,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for HTML documents so PC & mobile always render the latest version on first load
+  // Network-first for HTML documents so every device loads the latest version immediately
   if (
     req.mode === 'navigate' ||
     url.pathname === '/' ||
