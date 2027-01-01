@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asim-portfolio-app-v32';
+const CACHE_NAME = 'asim-portfolio-app-v33';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -72,24 +72,22 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-While-Revalidate for HTML documents: instant 0ms open from cache + background refresh
+  // Network-first for HTML documents so PC & mobile always render the latest version on first load
   if (
     req.mode === 'navigate' ||
     url.pathname === '/' ||
     url.pathname.endsWith('.html')
   ) {
     event.respondWith(
-      caches.open(CACHE_NAME).then((cache) =>
-        cache.match(req).then((cached) => {
-          const networkFetch = fetch(req)
-            .then((res) => {
-              if (res && res.ok) cache.put(req, res.clone());
-              return res;
-            })
-            .catch(() => cached);
-          return cached || networkFetch;
+      fetch(req, { cache: 'no-cache' })
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
         })
-      )
+        .catch(() => caches.open(CACHE_NAME).then((cache) => cache.match(req)))
     );
     return;
   }
