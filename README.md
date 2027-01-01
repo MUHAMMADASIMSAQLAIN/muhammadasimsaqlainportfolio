@@ -35,7 +35,7 @@ This portfolio features a real-time cloud backend powered by **Supabase PostgreS
 ### Step 2: Run the Database Schema
 1. In your Supabase project dashboard, open the **SQL Editor** from the left navigation.
 2. Open the file `supabase_schema.sql` from this repository, copy its contents, paste them into the SQL Editor, and click **Run**.
-3. This creates the `portfolio_data` table, enables Row Level Security (RLS), and seeds it with your complete portfolio data (all 4 featured projects including Monaco Restaurant).
+3. This creates the `portfolio_data` table, enables Row Level Security (RLS), and seeds it with your complete portfolio data (all 7 featured projects: Muntaha Home Kitchen, ClientFlow CRM, SmileCraft Dental Studio & CRM, Monaco Restaurant, ASIM SAQLAIN Shopify Store, ASIM SAQLAIN Fragrances, and Prism Video Downloader).
 
 ### Step 3: Connect to Your Portfolio
 You can connect in either of two ways:
